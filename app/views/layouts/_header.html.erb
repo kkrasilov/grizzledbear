@@ -1,23 +1,43 @@
-<header class="fixed top-0 left-0 right-0 h-[100px] bg-white/95 backdrop-blur-sm border-b border-gray-100 z-50 shadow-sm">
+<!-- Countdown Banner -->
+<div class="w-full h-[40px] bg-gray-200/55 flex items-center justify-center">
+  <p class="text-gray font-exo text-sm uppercase tracking-wide">
+    До гонки осталось всего <span id="countdown" class="font-bold text-red-500 mx-2"></span>
+  </p>
+</div>
+
+<header class="w-full h-[100px] bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
   <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-full">
       <div class="flex-shrink-0">
-        <a href="/" class="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent hover:from-gray-700 hover:to-gray-500 transition-all">
-          GrizzledBear
-        </a>
+        <%= link_to root_path do %>
+          <div class="flex items-center gap-4">
+            <%= vite_image_tag "images/logo_mini.png", class: 'w-[80px] h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
+            <span class="text-4xl font-bold bg-gradient-to-r from-red-800 to-gray-500 bg-clip-text text-transparent hover:from-gray-700 hover:to-gray-500 transition-all font-russo">
+              GRIZZLEDBEAR
+            </span>
+          </div>
+        <% end %>
       </div>
-      
-      <nav class="hidden md:flex items-center space-x-8">
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
-          Зарегистрировать
+
+      <nav class="hidden md:flex items-center space-x-8 font-system text-base">
+        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+          Регистрация
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         </a>
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
-          О нас
+        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+          Тайминг
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         </a>
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
-          Команда
+        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+          Трасса
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+          Категории
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+          Спонсоры
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         </a>
       </nav>
@@ -30,7 +50,20 @@
       </button>
     </div>
   </div>
-  <div class="bg-gray-900 h-[70px]">
-    123
+  <div class="bg-stone-900/55 h-[80px]">
+    <div class="flex items-center justify-between h-full text-white px-40">
+      <div class="flex gap-6">
+        <div class="flex flex-col font-russo">
+          <span>24</span>
+          <span>МАЯ</span>
+        </div>
+        <div class="flex flex-col font-system font-light">
+          <span>2026 Первый этап</span>
+          <span>Нижний Тагил, Голый Камень</span>
+        </div>
+      </div>
+
+      <div class="font-russo">Подробнее</div>
+    </div>
   </div>
 </header>
