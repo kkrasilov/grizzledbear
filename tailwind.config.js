@@ -7,7 +7,7 @@ module.exports = {
     './app/helpers/**/*.rb',
     './app/assets/stylesheets/**/*.css',
     './app/views/**/*.{html,html.erb,erb}',
-    './app/javascript/components/**/*.js',
+    './app/frontend/components/**/*.js',
     './node_modules/preline/dist/*.js'
   ],
   theme: {
