@@ -19,6 +19,7 @@ gem "sassc-rails"
 gem "image_processing", "~> 1.2"
 gem 'dotenv-rails'
 gem 'vite_rails'
+gem 'ransack'
 
 group :development, :test do
   gem 'letter_opener'
