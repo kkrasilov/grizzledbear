@@ -4,6 +4,7 @@ import "preline";
 
 // Import images to make them available
 import "../images/preview.png";
+import "../images/preview.jpg";
 
 // Initialize Preline on Turbo navigation
 document.addEventListener("turbo:load", () => {
