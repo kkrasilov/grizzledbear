@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Крути педали 2026 | Любительская велогонка на Голом Камне</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    @font-face {
+      font-family: 'Gagalin';
+      src: url('https://db.onlinewebfonts.com/t/a0cb5478ce49e1eb78fd240b3b28c56b.woff2') format('woff2'),
+      url('https://db.onlinewebfonts.com/t/a0cb5478ce49e1eb78fd240b3b28c56b.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    body {
+      font-family: 'Roboto Condensed', sans-serif;
+    }
+    .font-gagalin {
+      font-family: 'Gagalin', 'Oswald', sans-serif;
+    }
+    .font-oswald {
+      font-family: 'Oswald', sans-serif;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest-dark': '#1a2e1f',
+            'forest-green': '#2e7d32',
+            'forest-light': '#3a5f3a',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+
+<div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+  <!-- Header -->
+  <div class="relative mb-12 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-600 shadow-2xl">
+    <div class="absolute inset-0 bg-[url('https://sun9-3.userapi.com/s/v1/ig2/qEG74Et_CIKR8lzbORprvJ9dBwjBA1NZiDCg4uSHVLA5Wv95I5567AOVWsJXQMdH4fcEOCigIUllClg2ETd03tNR.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707&from=bu&u=gibAJryuWzJdhMvoBxayqPIHtKuJoOa-agke1N-uZkY&cs=1280x0')] bg-cover bg-center opacity-20"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/80 to-cyan-600/80 backdrop-blur-sm"></div>
+    
+    <div class="relative z-10 px-6 py-16 md:px-12 md:py-20 text-center text-white">
+      <div class="inline-flex items-center gap-3 mb-4 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-medium">
+        <i class="fas fa-calendar-alt"></i>
+        <span>30 мая 2026</span>
+        <span class="mx-2">•</span>
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Нижний Тагил, Голый Камень</span>
+      </div>
+      
+      <h1 class="font-gagalin text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tight">
+        КРУТИ ПЕДАЛИ 2026
+      </h1>
+      
+      <p class="text-xl md:text-2xl font-light mb-6 text-white/90">Любительская велогонка</p>
+      
+      <div class="flex flex-wrap gap-3 justify-center">
+        <div class="px-5 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-semibold">
+          <i class="fas fa-bicycle mr-2"></i>Кросс-кантри XCO
+        </div>
+        <div class="px-5 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-semibold">
+          <i class="fas fa-users mr-2"></i>7 категорий
+        </div>
+        <div class="px-5 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-semibold">
+          <i class="fas fa-trophy mr-2"></i>Награды победителям
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Link -->
+  <div class="mb-6 flex justify-end">
+    <a href="admin.html" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white rounded-lg border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+      <i class="fas fa-clipboard-list"></i>
+      <span>Список участников</span>
+    </a>
+  </div>
+
+  <!-- ИНФОРМАЦИЯ О ГОНКЕ -->
+  <div class="mb-16">
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-8">О гонке</h2>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-100">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
+            <i class="fas fa-users text-white text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900">Организаторы</h3>
+        </div>
+        <div class="space-y-3 text-slate-600">
+          <p class="flex items-start gap-2">
+            <i class="fas fa-bicycle mt-1 text-emerald-600"></i>
+            <span>«Велоклуб НТ» — <a href="https://velotagil.ru" target="_blank" class="text-teal-600 hover:text-teal-700 font-medium hover:underline">velotagil.ru</a></span>
+          </p>
+          <p class="flex items-start gap-2">
+            <i class="fas fa-landmark mt-1 text-emerald-600"></i>
+            <span>МБУ «Центр развития туризма г. Нижний Тагил»</span>
+          </p>
+          <p class="flex items-start gap-2">
+            <i class="fas fa-paw mt-1 text-emerald-600"></i>
+            <span>«Grizzled Bear Team»</span>
+          </p>
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="text-sm font-medium text-slate-500 mb-2">Руководители:</p>
+            <p class="text-slate-700">Силин Данил, Рудаков Артем, Созинова Александра</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-100">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center">
+            <i class="fas fa-clock text-white text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900">Расписание</h3>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-lg">
+            <span class="text-sm font-bold text-cyan-600 min-w-[100px]">10:00–11:40</span>
+            <span class="text-slate-700">Регистрация</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-lg">
+            <span class="text-sm font-bold text-cyan-600 min-w-[100px]">10:00–11:30</span>
+            <span class="text-slate-700">Просмотр трассы</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-lg">
+            <span class="text-sm font-bold text-cyan-600 min-w-[100px]">11:50</span>
+            <span class="text-slate-700">Брифинг</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-emerald-50 to-cyan-50 rounded-lg border border-emerald-200">
+            <span class="text-sm font-bold text-emerald-600 min-w-[100px]">12:00</span>
+            <span class="text-slate-900 font-semibold">🏁 СТАРТ</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-lg">
+            <span class="text-sm font-bold text-cyan-600 min-w-[100px]">14:30</span>
+            <span class="text-slate-700">Награждение</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-lg">
+            <span class="text-sm font-bold text-cyan-600 min-w-[100px]">15:00</span>
+            <span class="text-slate-700">Закрытие</span>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-slate-500 italic">⚠️ Расписание может быть изменено</p>
+      </div>
+    </div>
+    
+    <div class="bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl p-6 md:p-8 border border-slate-200">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+          <i class="fas fa-route text-white text-xl"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900">Трасса</h3>
+      </div>
+      <div class="space-y-3 text-slate-700">
+        <p><strong class="text-slate-900">Формат:</strong> Кросс-кантри (XCO) — грунтовые дороги, поля, лес, каменистые участки, гравий, подъёмы и спуски</p>
+        <p><strong class="text-slate-900">Круг:</strong> 3–5 км, набор высоты 50–100 м</p>
+        <div class="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+          <p class="text-amber-900 font-medium"><i class="fas fa-exclamation-triangle text-amber-600 mr-2"></i>Шлем обязателен! Наушники и средства связи запрещены</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- КАТЕГОРИИ И ВЗНОСЫ -->
+  <div class="mb-16">
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Категории и стартовые взносы</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+      <!-- Junior Categories -->
+      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-blue-100 hover:border-blue-300">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">👦👧 Юноши и Девочки</h3>
+          <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full font-semibold">9–12 лет</span>
+        </div>
+        <p class="text-slate-600 mb-3 text-sm">🚶 1 круг (3–5 км)</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-sm text-slate-500 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-emerald-600">400 ₽</p>
+          <p class="text-xs text-slate-500 mt-1">500 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-blue-100 hover:border-blue-300">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">🧑 Юниоры и Юниорки</h3>
+          <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full font-semibold">13–15 лет</span>
+        </div>
+        <p class="text-slate-600 mb-3 text-sm">🌲 2 круга (6–10 км)</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-sm text-slate-500 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-emerald-600">400 ₽</p>
+          <p class="text-xs text-slate-500 mt-1">500 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <!-- Adult Men -->
+      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-cyan-100 hover:border-cyan-300">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">🚹 Мужчины</h3>
+          <span class="text-xs bg-cyan-100 text-cyan-700 px-2 py-1 rounded-full font-semibold">16–39 лет</span>
+        </div>
+        <p class="text-slate-600 mb-3 text-sm">⛰️ 3 круга (9–15 км)</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-sm text-slate-500 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-cyan-600">700 ₽</p>
+          <p class="text-xs text-slate-500 mt-1">800 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-cyan-100 hover:border-cyan-300">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">🧔 Ветераны</h3>
+          <span class="text-xs bg-cyan-100 text-cyan-700 px-2 py-1 rounded-full font-semibold">40+ лет</span>
+        </div>
+        <p class="text-slate-600 mb-3 text-sm">⛰️ 3 круга (9–15 км)</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-sm text-slate-500 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-cyan-600">700 ₽</p>
+          <p class="text-xs text-slate-500 mt-1">800 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <!-- Women -->
+      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-pink-100 hover:border-pink-300">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">🚺 Девушки</h3>
+          <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full font-semibold">16–35 лет</span>
+        </div>
+        <p class="text-slate-600 mb-3 text-sm">🌲 2 круга (6–10 км)</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-sm text-slate-500 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-pink-600">700 ₽</p>
+          <p class="text-xs text-slate-500 mt-1">800 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-pink-100 hover:border-pink-300">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">👩 Леди</h3>
+          <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full font-semibold">36+ лет</span>
+        </div>
+        <p class="text-slate-600 mb-3 text-sm">🌲 2 круга (6–10 км)</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-sm text-slate-500 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-pink-600">700 ₽</p>
+          <p class="text-xs text-slate-500 mt-1">800 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <!-- Sport -->
+      <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border border-orange-200 hover:border-orange-400">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">🔥 Спорт</h3>
+          <span class="text-xs bg-orange-200 text-orange-800 px-2 py-1 rounded-full font-semibold">16+ лет</span>
+        </div>
+        <p class="text-slate-700 mb-3 text-sm font-medium">💀 3 круга (9–15 км) — для опытных</p>
+        <div class="pt-3 border-t border-orange-200">
+          <p class="text-sm text-slate-600 mb-1">Стартовый взнос:</p>
+          <p class="text-2xl font-bold text-orange-600">700 ₽</p>
+          <p class="text-xs text-slate-600 mt-1">800 ₽ в день старта</p>
+        </div>
+      </div>
+      
+      <!-- Donations -->
+      <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 shadow-md border border-amber-200">
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fas fa-heart text-rose-500 text-xl"></i>
+          <h3 class="text-lg font-bold text-slate-900">Добровольные пожертвования</h3>
+        </div>
+        <p class="text-sm text-slate-700 mb-2">Принимаются в день старта</p>
+        <p class="text-xs text-slate-600">Все средства идут на постановку трассы, награды и призы</p>
+      </div>
+    </div>
+    
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-lg">
+      <p class="text-sm text-slate-700">
+        <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+        <strong>Важно:</strong> Если в категориях «Юноши и Девочки», «Юниоры и Юниорки» заявляется 5 и более девочек — зачет у них будет отдельный. Если в категории менее 5 участников — категории объединяются.
+      </p>
+    </div>
+  </div>
+
+  <!-- ФОРМА РЕГИСТРАЦИИ -->
+  <div class="mb-16">
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Регистрация участника</h2>
+    <p class="text-slate-600 mb-8">Заполните форму для участия в гонке</p>
+
+    <form id="raceRegistrationForm" class="bg-white rounded-2xl p-6 md:p-10 shadow-lg border border-slate-100">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Имя *</label>
+          <input type="text" id="firstName" name="first_name" placeholder="Иван" required class="w-full px-4 py-3 text-base border-2 border-slate-200 rounded-xl bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Фамилия *</label>
+          <input type="text" id="lastName" name="last_name" placeholder="Петров" required class="w-full px-4 py-3 text-base border-2 border-slate-200 rounded-xl bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Email *</label>
+          <input type="email" id="email" name="email" placeholder="rider@example.com" required class="w-full px-4 py-3 text-base border-2 border-slate-200 rounded-xl bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Телефон *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required class="w-full px-4 py-3 text-base border-2 border-slate-200 rounded-xl bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Дата рождения *</label>
+          <input type="date" id="birthdate" name="birthdate" required value="1995-01-01" class="w-full px-4 py-3 text-base border-2 border-slate-200 rounded-xl bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 mb-3">Пол *</label>
+          <div class="flex gap-4">
+            <label class="flex-1 flex items-center justify-center gap-3 cursor-pointer px-6 py-4 bg-slate-50 border-2 border-slate-200 rounded-xl hover:border-teal-500 hover:bg-teal-50 transition-all has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:ring-4 has-[:checked]:ring-teal-100">
+              <input type="radio" name="gender" value="male" checked class="w-5 h-5 accent-teal-600">
+              <span class="font-medium text-slate-900">Мужской</span>
+            </label>
+            <label class="flex-1 flex items-center justify-center gap-3 cursor-pointer px-6 py-4 bg-slate-50 border-2 border-slate-200 rounded-xl hover:border-teal-500 hover:bg-teal-50 transition-all has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:ring-4 has-[:checked]:ring-teal-100">
+              <input type="radio" name="gender" value="female" class="w-5 h-5 accent-teal-600">
+              <span class="font-medium text-slate-900">Женский</span>
+            </label>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Категория *</label>
+          <select id="category" name="category" required class="w-full px-4 py-3 text-base border-2 border-slate-200 rounded-xl bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+            <option value="" disabled selected>-- Выберите категорию --</option>
+            <option value="junior_9_12">👦👧 Юноши и Девочки (9–12 лет) — 400 ₽</option>
+            <option value="junior_13_15">🧑 Юниоры и Юниорки (13–15 лет) — 400 ₽</option>
+            <option value="men_16_39">🚹 Мужчины (16–39 лет) — 700 ₽</option>
+            <option value="veterans_40">🧔 Ветераны (40+ лет) — 700 ₽</option>
+            <option value="women_16_35">🚺 Девушки (16–35 лет) — 700 ₽</option>
+            <option value="lady_36">👩 Леди (36+ лет) — 700 ₽</option>
+            <option value="sport_16">🔥 Спорт (16+ лет, опытные) — 700 ₽</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-slate-50 to-blue-50 px-6 py-5 rounded-xl my-6 flex items-center justify-between border-l-4 border-teal-500">
+        <span class="text-lg font-semibold text-slate-700">Стартовый взнос:</span>
+        <span class="text-4xl font-bold text-teal-600" id="priceDisplay">0 <small class="text-xl text-slate-500">₽</small></span>
+      </div>
+
+      <div class="my-6 p-5 bg-slate-50 rounded-xl flex items-start gap-4 border border-slate-200">
+        <input type="checkbox" id="agree" required class="mt-1 w-5 h-5 accent-teal-600">
+        <label for="agree" class="mb-0 text-sm text-slate-700">
+          Я согласен с регламентом гонки. Подтверждаю наличие исправного велосипеда и защитного шлема. Несу личную ответственность за здоровье и действия на трассе.
+        </label>
+      </div>
+
+      <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-bold text-lg px-8 py-4 rounded-xl cursor-pointer shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed" id="submitBtn">
+        <i class="fas fa-paper-plane"></i>
+        <span id="btnText">Отправить заявку</span>
+      </button>
+    </form>
+
+    <div id="successMessage" class="hidden mt-6 p-6 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center">
+          <i class="fas fa-check text-white text-xl"></i>
+        </div>
+        <div class="text-left">
+          <h3 class="text-xl font-bold text-emerald-900">Заявка отправлена!</h3>
+          <p id="successText" class="text-emerald-700"></p>
+        </div>
+      </div>
+      <div class="mt-4 p-5 bg-white rounded-xl border border-emerald-100">
+        <p class="font-semibold text-slate-900 mb-3">Реквизиты для оплаты:</p>
+        <div class="space-y-2 text-sm text-slate-700">
+          <p>🏦 Банк: <span class="font-mono bg-slate-100 px-2 py-1 rounded">ПАО "ВЕЛОБАНК"</span></p>
+          <p>💳 Карта: <span class="font-mono bg-slate-100 px-2 py-1 rounded">4276 3800 1234 5678</span></p>
+          <p>📱 Телефон СБП: <span class="font-mono bg-slate-100 px-2 py-1 rounded">+7 (999) 123-45-67</span></p>
+          <p class="mt-3 text-xs">⚠️ В назначении платежа укажите: <strong>Стартовый номер #<span id="bibInPayment">___</span></strong></p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="errorMessage" class="hidden mt-6 p-6 bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl border border-red-200">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center">
+          <i class="fas fa-exclamation-triangle text-white text-xl"></i>
+        </div>
+        <div class="text-left">
+          <h3 class="text-xl font-bold text-red-900">Ошибка</h3>
+          <p id="errorText" class="text-red-700"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="mt-16 py-8 text-center text-slate-500 text-sm">
+    <p>© 2026 Крути Педали. Все права защищены</p>
+  </footer>
+</div>
+
+</body>
+
+<script>
+  (function(){
+    const form = document.getElementById('raceRegistrationForm');
+    const categorySelect = document.getElementById('category');
+    const priceDisplay = document.getElementById('priceDisplay');
+    const successDiv = document.getElementById('successMessage');
+    const errorDiv = document.getElementById('errorMessage');
+    const successText = document.getElementById('successText');
+    const errorText = document.getElementById('errorText');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const bibInPayment = document.getElementById('bibInPayment');
+
+    // Цены по категориям
+    const prices = {
+      'junior_9_12': 400,
+      'junior_13_15': 400,
+      'men_16_39': 700,
+      'veterans_40': 700,
+      'women_16_35': 700,
+      'lady_36': 700,
+      'sport_16': 700
+    };
+
+    function updatePrice() {
+      const price = prices[categorySelect.value] || 0;
+      priceDisplay.innerHTML = `${price} <small class="text-xl text-slate-500">₽</small>`;
+    }
+    categorySelect.addEventListener('change', updatePrice);
+    updatePrice();
+
+    // Маска телефона
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.startsWith('7') || value.startsWith('8')) {
+        if (value.length > 11) value = value.slice(0, 11);
+      } else {
+        if (value.length > 10) value = value.slice(0, 10);
+      }
+      let formatted = '';
+      if (value.length > 0) {
+        if (value[0] === '7' || value[0] === '8') {
+          formatted = '+7 (';
+          const p1 = value.substring(1,4); const p2 = value.substring(4,7); const p3 = value.substring(7,9); const p4 = value.substring(9,11);
+          if (p1) formatted += p1; if (p1 && p1.length===3) formatted += ') ';
+          if (p2) formatted += p2; if (p2 && p2.length===3) formatted += '-';
+          if (p3) formatted += p3; if (p3 && p3.length===2) formatted += '-';
+          if (p4) formatted += p4;
+        } else {
+          formatted = '+7 (';
+          const p1 = value.substring(0,3); const p2 = value.substring(3,6); const p3 = value.substring(6,8); const p4 = value.substring(8,10);
+          if (p1) formatted += p1; if (p1 && p1.length===3) formatted += ') ';
+          if (p2) formatted += p2; if (p2 && p2.length===3) formatted += '-';
+          if (p3) formatted += p3; if (p3 && p3.length===2) formatted += '-';
+          if (p4) formatted += p4;
+        }
+      }
+      e.target.value = formatted || '+7 (';
+    });
+    phoneInput.addEventListener('focus', ()=> { if (!phoneInput.value) phoneInput.value = '+7 ('; });
+
+    // Автоопределение категории по возрасту
+    function autoSelectCategory() {
+      const birthdate = document.getElementById('birthdate').value;
+      if (!birthdate) return;
+
+      const birth = new Date(birthdate);
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const m

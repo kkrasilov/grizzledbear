@@ -1,0 +1,71 @@
+<div class="flex flex-col gap-4 justify-start items-center py-16">
+  <div class="relative pb-4">
+    <h2 class="font-russo text-2xl text-gray-900 mb-4">РЕГИСТРАЦИЯ УЧАСТНИКА</h2>
+    <div class="absolute bottom-0 left-0 w-2/3 h-0.5 bg-gray-900"></div>
+  </div>
+
+  <div class="form max-w-4xl w-6/12">
+    <form id="raceRegistrationForm" class="bg-white p-6 md:p-10 shadow-lg border border-slate-100">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Имя *</label>
+          <input type="text" id="firstName" name="first_name" placeholder="Иван" required class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Фамилия *</label>
+          <input type="text" id="lastName" name="last_name" placeholder="Петров" required class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Email *</label>
+          <input type="email" id="email" name="email" placeholder="rider@example.com" required class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Телефон *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Дата рождения *</label>
+          <input type="date" id="birthdate" name="birthdate" required value="1995-01-01" class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 mb-3">Пол *</label>
+          <div class="flex gap-4">
+            <label class="flex-1 flex items-center justify-center gap-3 cursor-pointer px-6 py-4 bg-slate-50 border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50 transition-all has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:ring-4 has-[:checked]:ring-teal-100">
+              <input type="radio" name="gender" value="male" checked class="w-5 h-5 accent-teal-600">
+              <span class="font-medium text-slate-900">Мужской</span>
+            </label>
+            <label class="flex-1 flex items-center justify-center gap-3 cursor-pointer px-6 py-4 bg-slate-50 border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50 transition-all has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50 has-[:checked]:ring-4 has-[:checked]:ring-teal-100">
+              <input type="radio" name="gender" value="female" class="w-5 h-5 accent-teal-600">
+              <span class="font-medium text-slate-900">Женский</span>
+            </label>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Категория *</label>
+          <select id="category" name="category" required class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+            <option value="" disabled selected>-- Выберите категорию --</option>
+            <option value="junior_9_12">👦👧 Юноши и Девочки (9–12 лет) — 400 ₽</option>
+            <option value="junior_13_15">🧑 Юниоры и Юниорки (13–15 лет) — 400 ₽</option>
+            <option value="men_16_39">🚹 Мужчины (16–39 лет) — 700 ₽</option>
+            <option value="veterans_40">🧔 Ветераны (40+ лет) — 700 ₽</option>
+            <option value="women_16_35">🚺 Девушки (16–35 лет) — 700 ₽</option>
+            <option value="lady_36">👩 Леди (36+ лет) — 700 ₽</option>
+            <option value="sport_16">🔥 Спорт (16+ лет, опытные) — 700 ₽</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="my-6 p-5 bg-slate-50 flex items-start gap-4 border border-slate-200">
+        <input type="checkbox" id="agree" required class="mt-1 w-5 h-5 accent-teal-600">
+        <label for="agree" class="mb-0 text-sm text-slate-700">
+          Я согласен с регламентом гонки. Подтверждаю наличие исправного велосипеда и защитного шлема. Несу личную ответственность за здоровье и действия на трассе.
+        </label>
+      </div>
+
+      <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-bold text-lg px-8 py-4 cursor-pointer shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98]">
+        <i class="fas fa-paper-plane"></i>
+        <span>Отправить заявку</span>
+      </button>
+    </form>
+  </div>
+</div>

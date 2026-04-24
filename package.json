@@ -30,6 +30,7 @@
     "@fontsource/inter": "^5.2.8",
     "@fontsource/oswald": "^5.2.8",
     "@fontsource/russo-one": "^5.2.7",
+    "@fortawesome/fontawesome-free": "^7.2.0",
     "preline": "^2.7.0",
     "sass": "^1.99.0"
   }
