@@ -1,0 +1,67 @@
+wb = xlsx_package.workbook
+
+wb.styles do |style|
+  header_style = style.add_style(
+    bg_color: '2C3E50',
+    fg_color: 'FFFFFF',
+    b: true,
+    alignment: { horizontal: :center, vertical: :center }
+  )
+  
+  cell_style = style.add_style(
+    alignment: { vertical: :center }
+  )
+  
+  date_style = style.add_style(
+    format_code: 'dd.mm.yyyy',
+    alignment: { vertical: :center }
+  )
+  
+  datetime_style = style.add_style(
+    format_code: 'dd.mm.yyyy hh:mm',
+    alignment: { vertical: :center }
+  )
+
+  wb.add_worksheet(name: "Заявки") do |sheet|
+    # Заголовки
+    sheet.add_row [
+      'ID',
+      'Имя',
+      'Фамилия',
+      'Email',
+      'Телефон',
+      'Дата рождения',
+      'Пол',
+      'Категория',
+      'Событие',
+      'Дата события',
+      'Согласие с правилами',
+      'Оплачено',
+      'Дата регистрации'
+    ], style: header_style
+    
+    # Данные
+    @requests.each do |request|
+      sheet.add_row [
+        request.id,
+        request.name,
+        request.last_name,
+        request.email,
+        request.phone,
+        request.birthday,
+        request.gender == 'male' ? 'Мужской' : 'Женский',
+        localized_category(request.category_code),
+        request.event.title,
+        request.event.date_start,
+        request.accepted_rules ? 'Да' : 'Нет',
+        request.paid ? 'Да' : 'Нет',
+        request.created_at
+      ], style: [cell_style, cell_style, cell_style, cell_style, cell_style, 
+                 date_style, cell_style, cell_style, cell_style, date_style, 
+                 cell_style, cell_style, datetime_style]
+    end
+    
+    # Автоматическая ширина колонок
+    sheet.column_widths 8, 15, 15, 25, 15, 15, 12, 30, 25, 15, 20, 12, 20
+  end
+end

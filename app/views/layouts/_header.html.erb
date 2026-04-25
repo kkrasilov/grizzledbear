@@ -20,26 +20,22 @@
       </div>
 
       <nav class="hidden md:flex items-center space-x-8 font-system text-base">
-        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+        <%= link_to root_path(anchor: 'registration'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
           Регистрация
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        </a>
-        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+        <% end %>
+        <%= link_to root_path(anchor: 'time'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
           Тайминг
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        </a>
-        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+        <% end %>
+        <%= link_to root_path(anchor: 'track'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
           Трасса
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        </a>
-        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
+        <% end %>
+        <%= link_to root_path(anchor: 'categories'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
           Категории
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        </a>
-        <a href="#" class="font-medium text-gray-700 hover:text-gray-900 transition-colors relative group">
-          Спонсоры
-          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        </a>
+        <% end %>
       </nav>
 
       <!-- Mobile menu button -->
@@ -67,22 +63,22 @@
     </div>
     <div class="flex gap-6 text-gray-400">
       <div class="flex flex-col font-russo">
-        <span>24</span>
-        <span>МАЯ</span>
+        <span>15</span>
+        <span>АВГУСТА</span>
       </div>
       <div class="flex flex-col font-system font-light">
-        <span>2026 Первый этап</span>
-        <span>Нижний Тагил, Голый Камень</span>
+        <span>2026 Второй этап</span>
+        <span>Нижний Тагил, Спартак</span>
       </div>
     </div>
     <div class="flex gap-6 text-gray-400">
       <div class="flex flex-col font-russo">
-        <span>24</span>
-        <span>МАЯ</span>
+        <span>17</span>
+        <span>СЕНТЯБРЯ</span>
       </div>
       <div class="flex flex-col font-system font-light">
-        <span>2026 Первый этап</span>
-        <span>Нижний Тагил, Голый Камень</span>
+        <span>2026 Третий этап</span>
+        <span>Нижний Тагил, Спартак</span>
       </div>
     </div>
   </div>

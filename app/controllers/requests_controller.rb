@@ -1,4 +1,6 @@
 class RequestsController < ApplicationController
+  skip_before_action :verify_authenticity_token, only: [:create]
+
   def index
     @riders = [
       {
@@ -26,7 +28,7 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'pink',
-        image: 'pink.png'
+        image: 'pink.jpg'
       },
       {
         title: 'Леди',
@@ -65,5 +67,23 @@ class RequestsController < ApplicationController
         image: 'green.png'
       }
     ]
+  end
+
+  def create
+    @request = Request.new(request_params)
+
+    if @request.save
+      render json: { success: true, message: 'Заявка успешно отправлена!' }, status: :ok
+    else
+      error_messages = @request.errors.full_messages.join(', ')
+      render json: { success: false, message: error_messages }, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def request_params
+    params.require(:request).permit(:name, :last_name, :email, :phone, :birthday, :gender, :category_code,
+                                  :event_id, :accepted_rules)
   end
 end

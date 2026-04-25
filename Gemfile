@@ -20,6 +20,8 @@ gem "image_processing", "~> 1.2"
 gem 'dotenv-rails'
 gem 'vite_rails'
 gem 'ransack'
+gem 'caxlsx'
+gem 'caxlsx_rails'
 
 group :development, :test do
   gem 'letter_opener'

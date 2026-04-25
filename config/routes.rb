@@ -1,8 +1,12 @@
 Rails.application.routes.draw do
   root "requests#index"
-  resources :riders, only: :create
+  resources :requests, only: :create
 
   namespace :admin do
-    resources :riders, only: [:index, :destroy]
+    resources :requests, only: [:index, :destroy] do
+      member do
+        patch :toggle_paid
+      end
+    end
   end
 end

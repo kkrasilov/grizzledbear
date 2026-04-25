@@ -7,9 +7,16 @@
           <h1 class="text-4xl font-russo font-bold text-slate-900 mb-2">Админка Райдеров</h1>
           <p class="text-slate-600 font-exo">Управление зарегистрированными участниками</p>
         </div>
-        <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200">
-          <div class="text-sm font-exo text-slate-500">Всего участников</div>
-          <div class="text-3xl font-russo font-bold text-teal-600"><%= @riders.count %></div>
+        <div class="flex items-center gap-4">
+          <%= link_to admin_riders_path(format: :xlsx, q: filter_params[:q]),
+              class: "bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] font-exo flex items-center gap-2" do %>
+            <i class="fas fa-file-excel"></i>
+            <span>Экспорт в Excel</span>
+          <% end %>
+          <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200">
+            <div class="text-sm font-exo text-slate-500">Всего участников</div>
+            <div class="text-3xl font-russo font-bold text-teal-600"><%= @riders.count %></div>
+          </div>
         </div>
       </div>
     </div>
@@ -34,7 +41,7 @@
             <%= f.select :category_title_eq, 
                 options_for_select(
                   @category_options,
-                  params.dig(:q, :category_title_eq)
+                  filter_params.dig(:q, :category_title_eq)
                 ),
                 { include_blank: 'Все категории' },
                 { class: "w-full px-4 py-3 text-base border-2 border-slate-200 bg-white rounded-lg transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100 font-exo" } %>
@@ -47,7 +54,7 @@
             <%= f.select :event_id_eq,
                 options_for_select(
                   Event.order(:title).pluck(:title, :id).map { |title, id| [title, id] },
-                  params.dig(:q, :event_id_eq)
+                  filter_params.dig(:q, :event_id_eq)
                 ),
                 { include_blank: 'Все события' },
                 { class: "w-full px-4 py-3 text-base border-2 border-slate-200 bg-white rounded-lg transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100 font-exo" } %>
@@ -59,7 +66,7 @@
           </div>
         </div>
 
-        <% if params[:q].present? %>
+        <% if filter_params[:q].present? %>
           <div class="flex items-center gap-2 text-sm text-slate-600 font-exo">
             <i class="fas fa-filter text-teal-600"></i>
             <span>Найдено результатов: <strong class="text-teal-600"><%= @riders.count %></strong></span>
