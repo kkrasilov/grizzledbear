@@ -25,7 +25,7 @@ wb.styles do |style|
   wb.add_worksheet(name: "Заявки") do |sheet|
     # Заголовки
     sheet.add_row [
-      'ID',
+      '№',
       'Имя',
       'Фамилия',
       'Email',
@@ -41,9 +41,9 @@ wb.styles do |style|
     ], style: header_style
     
     # Данные
-    @requests.each do |request|
+    @requests.each_with_index do |request, index|
       sheet.add_row [
-        request.id,
+        index + 1,
         request.name,
         request.last_name,
         request.email,

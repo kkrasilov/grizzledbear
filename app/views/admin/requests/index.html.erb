@@ -95,7 +95,7 @@
           <thead class="bg-gradient-to-r from-slate-800 to-slate-700">
             <tr>
               <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
-                ID
+                №
               </th>
               <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 ФИО
@@ -136,7 +136,7 @@
             <% @requests.each_with_index do |request, index| %>
               <tr class="hover:bg-slate-50 transition-colors duration-150 <%= 'bg-slate-50/50' if index.even? %>">
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-900">
-                  #<%= request.id %>
+                  <%= index + 1 %>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
                   <div class="flex items-center">
