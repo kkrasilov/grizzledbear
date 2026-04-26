@@ -51,6 +51,7 @@ task :deploy do
 
     command %(
       yarn install --frozen-lockfile &&
+      RAILS_ENV=production bin/vite clobber &&
       RAILS_ENV=production bin/vite build
     )
 
