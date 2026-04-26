@@ -12,7 +12,7 @@ gem "importmap-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
 gem "jbuilder"
-gem "redis", "~> 4.0"
+gem "redis", "~> 5.4"
 gem "bcrypt", "~> 3.1.7"
 gem "bootsnap", require: false
 gem "sassc-rails"
