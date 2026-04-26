@@ -10,7 +10,8 @@ class RequestsController < ApplicationController
         price: '400',
         price_max: '500',
         color: 'blue',
-        image: 'blue.png'
+        image: 'blue.png',
+        type: 'junior_9_12'
       },
       {
         title: 'Юниоры и Юниорки',
@@ -19,7 +20,8 @@ class RequestsController < ApplicationController
         price: '400',
         price_max: '500',
         color: 'black',
-        image: 'black.png'
+        image: 'black.png',
+        type: 'junior_13_15'
       },
       {
         title: 'Девушки',
@@ -28,7 +30,8 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'pink',
-        image: 'pink.jpg'
+        image: 'pink.png',
+        type: 'women_16_35'
       },
       {
         title: 'Леди',
@@ -37,7 +40,8 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'red',
-        image: 'red.png'
+        image: 'red.png',
+        type: 'lady_36'
       },
       {
         title: 'Мужчины',
@@ -46,7 +50,8 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'orange',
-        image: 'orange.png'
+        image: 'orange_1.png',
+        type: 'men_16_39'
       },
       {
         title: 'Ветераны',
@@ -55,7 +60,8 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'blue',
-        image: 'blue_old.png'
+        image: 'blue_old.png',
+        type: 'veterans_40'
       },
       {
         title: 'Спорт',
@@ -63,8 +69,9 @@ class RequestsController < ApplicationController
         lap: '3 круга (9-15 км)',
         price: '700',
         price_max: '800',
-        color: 'green',
-        image: 'green.png'
+        color: 'red',
+        image: 'red_2.png',
+        type: 'sport_16'
       }
     ]
   end

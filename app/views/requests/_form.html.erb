@@ -70,3 +70,26 @@
     </form>
   </div>
 </div>
+
+<script>
+function selectCategory(categoryType) {
+  // Прокручиваем к форме
+  const registrationSection = document.getElementById('registration');
+  if (registrationSection) {
+    registrationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  
+  // Задержка чтобы скролл завершился
+  setTimeout(() => {
+    const categorySelect = document.getElementById('category');
+    if (categorySelect) {
+      categorySelect.value = categoryType;
+      // Добавляем визуальный эффект
+      categorySelect.classList.add('ring-4', 'ring-teal-200', 'border-teal-500');
+      setTimeout(() => {
+        categorySelect.classList.remove('ring-4', 'ring-teal-200');
+      }, 2000);
+    }
+  }, 500);
+}
+</script>
