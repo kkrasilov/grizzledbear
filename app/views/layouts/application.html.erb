@@ -1,5 +1,8 @@
+<% if ENV['MAINTENANCE_MODE'] == 'true' %>
+  <%= render 'layouts/coming_soon' %>
+<% else %>
 <!DOCTYPE html>
-<html>
+  <html>
   <head>
     <title><%= content_for(:title) || "Grizzledbear" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,8 +17,11 @@
   </head>
 
   <body>
-    <%= render 'layouts/header' %>
-    <%= yield %>
-    <%= render 'layouts/footer' %>
+  <%= render 'layouts/header' %>
+  <%= yield %>
+  <%= render 'layouts/footer' %>
   </body>
-</html>
+  </html>
+<% end %>
+
+
