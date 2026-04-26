@@ -21,8 +21,11 @@ export default class extends Controller {
       const data = await response.json()
 
       if (response.ok) {
-        this.showNotification(data.message, "success")
         form.reset()
+        // Open payment modal
+        if (typeof openPaymentModal === 'function') {
+          openPaymentModal()
+        }
       } else {
         this.showNotification(data.message, "error")
       }
