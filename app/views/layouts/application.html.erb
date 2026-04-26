@@ -9,6 +9,7 @@
 
     <%= yield :head %>
 
+    <%= vite_stylesheet_tag 'application.scss', "data-turbo-track": "reload" %>
     <%= vite_client_tag %>
     <%= vite_javascript_tag 'application' %>
   </head>

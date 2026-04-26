@@ -1,7 +1,6 @@
 import { Turbo } from "@hotwired/turbo-rails";
 import "./controllers";
 import "preline";
-import "./application.scss";
 
 // Import images to make them available
 import "../images/preview.png";
