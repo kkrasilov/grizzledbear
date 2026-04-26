@@ -1,0 +1,25 @@
+/* Import fonts directly in CSS */
+@import '@fontsource/russo-one';
+@import '@fontsource/oswald';
+@import '@fontsource/exo-2';
+@import '@fontsource/inter';
+
+/* Import Font Awesome */
+@import '@fortawesome/fontawesome-free/css/all.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}

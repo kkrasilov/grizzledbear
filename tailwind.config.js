@@ -7,7 +7,7 @@ module.exports = {
     './app/helpers/**/*.rb',
     './app/assets/stylesheets/**/*.css',
     './app/views/**/*.{html,html.erb,erb}',
-    './app/javascript/components/**/*.js',
+    './app/frontend/components/**/*.js',
     './node_modules/preline/dist/*.js'
   ],
   theme: {
@@ -16,6 +16,11 @@ module.exports = {
         "Nimbus Sans L", "Roboto", "Noto Sans", "Segoe UI", "Arial", "Helvetica",
         "Helvetica Neue", "sans-serif"],
       'mono': ["Consolas", "Menlo", "Monaco", "Andale Mono", "Ubuntu Mono", "monospace"],
+      'system': ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+      'russo': ['Russo One', 'sans-serif'],
+      'oswald': ['Oswald', 'sans-serif'],
+      'exo': ['"Exo 2"', 'sans-serif'],
+      'inter': ['Inter', 'sans-serif'],
       'muller': ['Muller', 'sans-serif'],
       'muller-simple': ['Muller'],
       'cormorant': ['Cormorant', 'serif'],

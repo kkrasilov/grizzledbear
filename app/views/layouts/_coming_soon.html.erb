@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIZZLEDBEAR</title>
+
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          color: #fff;
+      }
+
+      .container {
+          text-align: center;
+          padding: 2rem;
+          max-width: 600px;
+      }
+
+      .icon {
+          font-size: 5rem;
+          margin-bottom: 2rem;
+          animation: pulse 2s ease-in-out infinite;
+      }
+
+      h1 {
+          font-size: 2.5rem;
+          margin-bottom: 1rem;
+          font-weight: 700;
+      }
+
+      p {
+          font-size: 1.2rem;
+          margin-bottom: 2rem;
+          opacity: 0.9;
+          line-height: 1.6;
+      }
+
+      .loader {
+          display: flex;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 2rem;
+      }
+
+      .loader span {
+          width: 12px;
+          height: 12px;
+          background-color: #fff;
+          border-radius: 50%;
+          animation: bounce 1.4s infinite ease-in-out both;
+      }
+
+      .loader span:nth-child(1) {
+          animation-delay: -0.32s;
+      }
+
+      .loader span:nth-child(2) {
+          animation-delay: -0.16s;
+      }
+
+      @keyframes bounce {
+          0%, 80%, 100% {
+              transform: scale(0);
+              opacity: 0.5;
+          }
+          40% {
+              transform: scale(1);
+              opacity: 1;
+          }
+      }
+
+      @keyframes pulse {
+          0%, 100% {
+              transform: scale(1);
+          }
+          50% {
+              transform: scale(1.1);
+          }
+      }
+
+      @media (max-width: 768px) {
+          h1 {
+              font-size: 2rem;
+          }
+          p {
+              font-size: 1rem;
+          }
+          .icon {
+              font-size: 4rem;
+          }
+      }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="icon">🚀</div>
+  <h1>Сайт скоро будет доступен</h1>
+  <p>Совсем скоро всё будет готово!</p>
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+</body>
+</html>

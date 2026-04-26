@@ -1,7 +1,8 @@
 {
   "all": {
-    "sourceCodeDir": "app/javascript",
-    "watchAdditionalPaths": []
+    "sourceCodeDir": "app/frontend",
+    "watchAdditionalPaths": [],
+    "skipCompatibilityCheck": true
   },
   "development": {
     "autoBuild": true,

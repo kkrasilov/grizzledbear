@@ -1,0 +1,89 @@
+<!-- Countdown Banner -->
+<div class="w-full h-[40px] bg-gray-200/55 flex items-center justify-center">
+  <p class="text-gray font-exo text-sm uppercase tracking-wide">
+    До гонки осталось всего <span id="countdown" class="font-bold text-red-500 mx-2"></span>
+  </p>
+</div>
+
+<header class="w-full h-[100px] bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-full">
+      <div class="flex-shrink-0">
+        <%= link_to root_path do %>
+          <div class="flex items-center gap-4">
+            <%= vite_image_tag "images/logo_mini.png", class: 'w-[80px] h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
+            <span class="text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent hover:from-gray-700 hover:to-gray-500 transition-all font-russo">
+              GRIZZLEDBEAR
+            </span>
+          </div>
+        <% end %>
+      </div>
+
+      <nav class="hidden md:flex items-center space-x-8 font-system text-base">
+        <%= link_to root_path(anchor: 'registration'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+          Регистрация
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to root_path(anchor: 'time'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+          Тайминг
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to root_path(anchor: 'track'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+          Трасса
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to root_path(anchor: 'categories'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+          Категории
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to root_path(anchor: 'requests'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+          Участники
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button class="md:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Event Info Bar -->
+<div class="bg-stone-900 h-[80px] w-full">
+  <div class="flex items-center justify-between h-full text-white px-40">
+    <div class="flex gap-6 border-b pb-2">
+      <div class="flex flex-col font-russo">
+        <span>24</span>
+        <span>МАЯ</span>
+      </div>
+      <div class="flex flex-col font-system font-light">
+        <span>2026 Первый этап</span>
+        <span>Нижний Тагил, Голый Камень</span>
+      </div>
+    </div>
+    <div class="flex gap-6 text-gray-400">
+      <div class="flex flex-col font-russo">
+        <span>15</span>
+        <span>АВГУСТА</span>
+      </div>
+      <div class="flex flex-col font-system font-light">
+        <span>2026 Второй этап</span>
+        <span>Нижний Тагил, Спартак</span>
+      </div>
+    </div>
+    <div class="flex gap-6 text-gray-400">
+      <div class="flex flex-col font-russo">
+        <span>17</span>
+        <span>СЕНТЯБРЯ</span>
+      </div>
+      <div class="flex flex-col font-system font-light">
+        <span>2026 Третий этап</span>
+        <span>Нижний Тагил, Спартак</span>
+      </div>
+    </div>
+  </div>
+</div>

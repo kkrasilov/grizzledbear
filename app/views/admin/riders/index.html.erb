@@ -1,0 +1,257 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-russo font-bold text-slate-900 mb-2">Админка Райдеров</h1>
+          <p class="text-slate-600 font-exo">Управление зарегистрированными участниками</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <%= link_to admin_riders_path(format: :xlsx, q: filter_params[:q]),
+              class: "bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] font-exo flex items-center gap-2" do %>
+            <i class="fas fa-file-excel"></i>
+            <span>Экспорт в Excel</span>
+          <% end %>
+          <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200">
+            <div class="text-sm font-exo text-slate-500">Всего участников</div>
+            <div class="text-3xl font-russo font-bold text-teal-600"><%= @riders.count %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <% if notice %>
+      <div class="mb-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-lg shadow-sm">
+        <div class="flex items-center">
+          <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+          <p class="text-green-800 font-exo"><%= notice %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Filters -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+      <%= search_form_for @q, url: admin_riders_path, method: :get, html: { class: "space-y-4" } do |f| %>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2 font-exo">
+              <i class="fas fa-tag text-teal-600 mr-2"></i>Категория
+            </label>
+            <%= f.select :category_title_eq, 
+                options_for_select(
+                  @category_options,
+                  filter_params.dig(:q, :category_title_eq)
+                ),
+                { include_blank: 'Все категории' },
+                { class: "w-full px-4 py-3 text-base border-2 border-slate-200 bg-white rounded-lg transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100 font-exo" } %>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2 font-exo">
+              <i class="fas fa-calendar-alt text-teal-600 mr-2"></i>Событие
+            </label>
+            <%= f.select :event_id_eq,
+                options_for_select(
+                  Event.order(:title).pluck(:title, :id).map { |title, id| [title, id] },
+                  filter_params.dig(:q, :event_id_eq)
+                ),
+                { include_blank: 'Все события' },
+                { class: "w-full px-4 py-3 text-base border-2 border-slate-200 bg-white rounded-lg transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100 font-exo" } %>
+          </div>
+
+          <div class="flex items-end gap-2">
+            <%= f.submit "Применить фильтры", class: "flex-1 bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-bold px-6 py-3 rounded-lg cursor-pointer shadow-sm hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] font-exo" %>
+            <%= link_to "Сбросить", admin_riders_path, class: "bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-6 py-3 rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] font-exo" %>
+          </div>
+        </div>
+
+        <% if filter_params[:q].present? %>
+          <div class="flex items-center gap-2 text-sm text-slate-600 font-exo">
+            <i class="fas fa-filter text-teal-600"></i>
+            <span>Найдено результатов: <strong class="text-teal-600"><%= @riders.count %></strong></span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Table Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200">
+          <thead class="bg-gradient-to-r from-slate-800 to-slate-700">
+            <tr>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                ID
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                ФИО
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Email
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Телефон
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Дата рождения
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Пол
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Категория
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Событие
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Согласие
+              </th>
+              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Дата регистрации
+              </th>
+              <th scope="col" class="px-6 py-4 text-center text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Действия
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-slate-100">
+            <% @riders.each_with_index do |rider, index| %>
+              <tr class="hover:bg-slate-50 transition-colors duration-150 <%= 'bg-slate-50/50' if index.even? %>">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-900">
+                  #<%= rider.id %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center">
+                      <span class="text-white font-bold font-russo text-sm">
+                        <%= rider.name[0].upcase %><%= rider.last_name[0].upcase %>
+                      </span>
+                    </div>
+                    <div class="ml-4">
+                      <div class="text-sm font-semibold text-slate-900 font-exo">
+                        <%= rider.name %> <%= rider.last_name %>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-slate-900 font-exo"><%= rider.email %></div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-slate-900 font-exo"><%= rider.phone %></div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-slate-900 font-exo">
+                    <%= rider.birthday&.strftime('%d.%m.%Y') %>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <% if rider.gender == 'male' %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 font-exo">
+                      <i class="fas fa-mars mr-1"></i> Мужской
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-800 font-exo">
+                      <i class="fas fa-venus mr-1"></i> Женский
+                    </span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="text-sm text-slate-900 font-exo max-w-xs">
+                    <%= localized_category(rider.category_title) %>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm font-semibold text-slate-900 font-exo">
+                    <%= rider.event.title %>
+                  </div>
+                  <div class="text-xs text-slate-500 font-exo">
+                    <%= rider.event.date_start.strftime('%d.%m.%Y') %>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <% if rider.accepted_rules %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 font-exo">
+                      <i class="fas fa-check mr-1"></i> Да
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 font-exo">
+                      <i class="fas fa-times mr-1"></i> Нет
+                    </span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 font-exo">
+                  <%= rider.created_at.strftime('%d.%m.%Y %H:%M') %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                  <%= button_to admin_rider_path(rider), 
+                      method: :delete, 
+                      data: { confirm: "Вы уверены, что хотите удалить #{rider.name} #{rider.last_name}?" },
+                      class: "inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+                    <i class="fas fa-trash-alt mr-2"></i>
+                    Удалить
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <% if @riders.empty? %>
+        <div class="text-center py-16">
+          <i class="fas fa-users text-slate-300 text-6xl mb-4"></i>
+          <h3 class="text-lg font-semibold text-slate-600 font-exo">Нет зарегистрированных участников</h3>
+          <p class="text-slate-500 mt-2 font-exo">Участники появятся здесь после регистрации</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-blue-100 rounded-lg p-3">
+            <i class="fas fa-male text-blue-600 text-xl"></i>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-exo text-slate-500">Мужчин</p>
+            <p class="text-2xl font-russo font-bold text-slate-900">
+              <%= @riders.where(gender: 'male').count %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-pink-100 rounded-lg p-3">
+            <i class="fas fa-female text-pink-600 text-xl"></i>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-exo text-slate-500">Женщин</p>
+            <p class="text-2xl font-russo font-bold text-slate-900">
+              <%= @riders.where(gender: 'female').count %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-teal-100 rounded-lg p-3">
+            <i class="fas fa-calendar-check text-teal-600 text-xl"></i>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-exo text-slate-500">За сегодня</p>
+            <p class="text-2xl font-russo font-bold text-slate-900">
+              <%= @riders.where('created_at >= ?', Date.today).count %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

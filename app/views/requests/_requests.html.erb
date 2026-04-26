@@ -1,0 +1,71 @@
+<div class="flex flex-col gap-6 justify-start items-center py-16 mt-[-100px]" id="requests">
+  <div class="relative pb-4">
+    <h2 class="font-russo text-2xl text-gray-900 mb-4">УЧАСТНИКИ</h2>
+    <div class="absolute bottom-0 left-0 w-2/3 h-0.5 bg-gray-900"></div>
+  </div>
+
+  <div class="w-full max-w-7xl px-4 flex flex-col gap-6 items-center justify-center">
+    <% 
+      # Сортируем категории: сначала с участниками, затем пустые
+      categories_with_counts = RequestsHelper::CATEGORY_TITLES_WITHOUT_SMILES.map do |category_code, category_title|
+        count = Request.where(category_code: category_code).count
+        [category_code, category_title, count]
+      end
+      sorted_categories = categories_with_counts.sort_by { |_, _, count| -count }
+    %>
+
+    <% sorted_categories.each do |category_code, category_title, count| %>
+      <% requests = Request.where(category_code: category_code).order(:created_at) %>
+        <div class="w-6/12">
+          <!-- Category Header -->
+          <div class="py-3 px-6 mb-4 flex items-center justify-between border-b">
+            <h3 class="font-russo text-xl uppercase tracking-wider"><%= category_title %></h3>
+            <div class="text-sm font-exo opacity-75">Участников: <%= count %></div>
+          </div>
+          <!--•  font-russo - Russo One-->
+          <!--•  font-oswald - Oswald-->
+          <!--•  font-exo - Exo 2-->
+          <!--•  font-inter - Inter-->
+          <% if requests.any? %>
+            <!-- Riders List -->
+            <div class="flex flex-col gap-1">
+            <% requests.each_with_index do |request, index| %>
+              <div class="cursor-pointer bg-gray-800 backdrop-blur-sm w-10/12 flex text-white duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(250,204,21,0.3)]" style="clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);">
+                <div class="font-russo w-[60px] flex items-center justify-center text-center border-r-amber-400 border-r-4 py-3">
+                  <%= index + 1 %>
+                </div>
+                <div class="pl-5 py-3 font-exo flex-1">
+                  <span><%= request.name %></span>
+                  <span><%= request.last_name %></span>
+                </div>
+                <div class="pr-5 py-3 flex items-center">
+                  <% if request.paid %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-green-400 font-exo text-green-400">
+                      <i class="fas fa-check-circle mr-1"></i> Оплачено
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white font-exo">
+                      <i class="fas fa-clock mr-1"></i> Не оплачено
+                    </span>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-8 bg-slate-50 rounded-lg">
+              <p class="text-slate-500 font-exo">Пока нет зарегистрированных участников</p>
+            </div>
+          <% end %>
+        </div>
+    <% end %>
+
+    <% if Request.count == 0 %>
+      <div class="text-center py-16">
+        <i class="fas fa-users text-slate-300 text-6xl mb-4"></i>
+        <h3 class="text-lg font-semibold text-slate-600 font-exo">Пока нет зарегистрированных участников</h3>
+        <p class="text-slate-500 mt-2 font-exo">Станьте первым!</p>
+      </div>
+    <% end %>
+  </div>
+</div>
