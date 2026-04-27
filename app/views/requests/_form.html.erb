@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-20 justify-start items-center py-16 mt-[-40px]" id="registration" data-controller="category-selector">
+<div class="flex flex-col gap-20 justify-start items-center py-16 mt-[-40px]" id="registration">
   <div class="relative pb-4">
     <h2 class="font-russo text-2xl text-gray-900 mb-4">РЕГИСТРАЦИЯ УЧАСТНИКА</h2>
     <div class="absolute bottom-0 left-0 w-2/3 h-0.5 bg-gray-900"></div>
@@ -34,7 +34,7 @@
           <label class="block text-sm font-semibold text-slate-700 mb-2">Дата рождения *</label>
           <input type="date" id="birthdate" name="request[birthday]" required value="1995-01-01" class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
         </div>
-        <div class="md:col-span-2">
+        <div>
           <label class="block text-sm font-semibold text-slate-700 mb-2">Город</label>
           <input type="text" 
                  id="city" 
@@ -42,6 +42,21 @@
                  placeholder="Начните вводить название города" 
                  data-controller="city-autocomplete"
                  class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Команда</label>
+          <input type="text" 
+                 id="team" 
+                 name="request[team]" 
+                 placeholder="Введите название команды" 
+                 list="team-suggestions"
+                 data-controller="team-input"
+                 class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+          <datalist id="team-suggestions">
+            <% Request.where.not(team: [nil, '']).distinct.pluck(:team).sort.each do |team| %>
+              <option value="<%= team %>">
+            <% end %>
+          </datalist>
         </div>
         <div class="md:col-span-2">
           <label class="block text-sm font-semibold text-slate-700 mb-3">Пол *</label>
@@ -58,7 +73,7 @@
         </div>
         <div class="md:col-span-2">
           <label class="block text-sm font-semibold text-slate-700 mb-2">Категория *</label>
-          <select id="category" name="request[category_code]" required class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
+          <select id="category" name="request[category_code]" required data-category-selector-target="select" class="w-full px-4 py-3 text-base border-2 border-slate-200 bg-white transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100">
             <option value="" disabled selected>-- Выберите категорию --</option>
             <option value="junior_9_12">👦👧 Юноши и Девочки (9–12 лет) — 400 ₽</option>
             <option value="junior_13_15">🧑 Юниоры и Юниорки (13–15 лет) — 400 ₽</option>

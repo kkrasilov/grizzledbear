@@ -1,5 +1,7 @@
 class Request < ApplicationRecord
   belongs_to :event
+  
+  before_save :upcase_team
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)
@@ -23,4 +25,10 @@ class Request < ApplicationRecord
   validates :gender, presence: true
   validates :category_code, presence: true
   validates :accepted_rules, acceptance: true
+  
+  private
+  
+  def upcase_team
+    self.team = team.upcase if team.present?
+  end
 end

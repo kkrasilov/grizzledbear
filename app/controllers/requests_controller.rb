@@ -91,6 +91,6 @@ class RequestsController < ApplicationController
 
   def request_params
     params.require(:request).permit(:name, :last_name, :email, :phone, :birthday, :gender, :category_code,
-                                  :event_id, :accepted_rules, :city)
+                                  :event_id, :accepted_rules, :city, :team)
   end
 end
