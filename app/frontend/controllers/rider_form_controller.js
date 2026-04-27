@@ -22,9 +22,13 @@ export default class extends Controller {
 
       if (response.ok) {
         form.reset()
-        // Open payment modal
-        if (typeof openPaymentModal === 'function') {
-          openPaymentModal()
+        // Open payment modal via Stimulus
+        const modal = document.querySelector('[data-controller="payment-modal"]')
+        if (modal) {
+          const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
+          if (controller) {
+            controller.open()
+          }
         }
       } else {
         this.showNotification(data.message, "error")
