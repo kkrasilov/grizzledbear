@@ -5,16 +5,16 @@
   </p>
 </div>
 
-<header class="w-full min-h-[100px] bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
-  <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 lg:px-8 py-3">
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-0">
+<header class="w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-3 lg:gap-0 min-h-[100px] lg:h-[100px]">
       <!-- Logo section -->
       <div class="flex items-center justify-between w-full lg:w-auto">
         <div class="flex-shrink min-w-0">
           <%= link_to root_path do %>
             <div class="flex items-center gap-2 sm:gap-4 min-w-0">
               <%= vite_image_tag "images/logo_mini.png", class: 'w-[60px] h-[38px] sm:w-[80px] sm:h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
-              <span class="text-base sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent hover:from-gray-700 hover:to-gray-500 transition-all font-russo truncate max-w-[170px] sm:max-w-none">
+              <span class="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent hover:from-gray-700 hover:to-gray-500 transition-all font-russo">
                 GRIZZLEDBEAR
               </span>
             </div>
@@ -136,15 +136,15 @@
 
 <!-- Event Info Bar -->
 <div class="bg-stone-900 min-h-[80px] w-full overflow-hidden">
-  <div class="flex items-center justify-center lg:justify-around gap-2 sm:gap-8 lg:gap-20 h-full text-white px-3 sm:px-8 md:px-20 lg:px-40 py-4">
+  <div class="flex items-center justify-start lg:justify-around gap-2 sm:gap-8 lg:gap-20 h-full text-white px-3 pl-10 md:px-20 lg:px-40 py-4">
     <div class="flex gap-2 sm:gap-6 border-b pb-2 min-w-0 max-w-full">
       <div class="flex flex-col font-russo text-xs sm:text-base flex-shrink-0">
         <span>24</span>
         <span class="text-[10px] sm:text-base">МАЯ</span>
       </div>
       <div class="flex flex-col font-system font-light text-[10px] sm:text-sm min-w-0">
-        <span class="truncate">2026 Первый этап</span>
-        <span class="truncate">Нижний Тагил, Спартак</span>
+        <span>2026 Первый этап</span>
+        <span>Нижний Тагил, Спартак</span>
       </div>
     </div>
     <div class="hidden lg:flex gap-6 text-gray-400">
