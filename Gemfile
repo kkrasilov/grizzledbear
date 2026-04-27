@@ -7,7 +7,7 @@ gem "rails", "~> 7.0.8", ">= 7.0.8.7"
 gem 'rails-i18n'
 gem "sprockets-rails"
 gem "pg", "~> 1.1"
-gem "puma", "~> 5.0"
+gem "puma", "~> 8.0"
 gem "importmap-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
