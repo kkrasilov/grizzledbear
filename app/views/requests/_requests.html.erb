@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6 justify-start items-center py-8 sm:py-16 mt-[-50px] sm:mt-[-100px] px-2 sm:px-0" id="requests">
   <div class="relative pb-4">
     <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">УЧАСТНИКИ</h2>
-    <div class="absolute bottom-0 left-0 w-2/3 h-0.5 bg-gray-900"></div>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
   </div>
 
   <div class="w-full max-w-7xl px-4 flex flex-col gap-6 items-center justify-center">
@@ -40,7 +40,7 @@
             <% requests_without_team.each do |request| %>
               <% counter += 1 %>
               <div class="flex flex-col">
-                <%= render 'requests/rider_request_card', request: request, counter: counter %>
+                <%= render 'requests/rider_request_card', request: request, counter: counter, category_code: category_code %>
               </div>
             <% end %>
             
@@ -48,14 +48,14 @@
             <% requests_with_team.each do |team_name, team_requests| %>
               <!-- Заголовок команды -->
               <div class="flex items-center gap-2 pl-[65px] mt-2 mb-1 font-exo font-bold text-sm sm:text-base">
-                <i class="fas fa-users text-amber-400"></i> <%= team_name.upcase %>
+                <i class="fas fa-users text-gray-800"></i> <%= team_name.upcase %>
               </div>
               
               <div class="flex flex-col gap-0.5">
                 <% team_requests.each do |request| %>
                   <% counter += 1 %>
                   <div class="flex flex-col">
-                    <%= render 'requests/rider_request_card', request: request, counter: counter %>
+                    <%= render 'requests/rider_request_card', request: request, counter: counter, category_code: category_code %>
                   </div>
                 <% end %>
               </div>
