@@ -82,7 +82,7 @@ class RequestsController < ApplicationController
       return
     end
 
-    @request = Request.new(request_params.except(:company))
+    @request = Request.new(request_params.except(:company).merge(event: Event.last))
 
     if @request.save
       render json: { success: true, message: 'Заявка успешно отправлена!' }, status: :ok
@@ -96,6 +96,6 @@ class RequestsController < ApplicationController
 
   def request_params
     params.require(:request).permit(:name, :last_name, :email, :phone, :birthday, :gender, :category_code,
-                                  :event_id, :accepted_rules, :city, :team, :company)
+                                  :accepted_rules, :city, :team, :company)
   end
 end

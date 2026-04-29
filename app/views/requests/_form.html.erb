@@ -6,7 +6,6 @@
 
   <div class="form max-w-4xl w-full px-4 md:w-10/12 lg:w-8/12 xl:w-6/12 relative" data-controller="payment-info-toggle">
     <%= form_with model: Request.new, url: requests_path, id: "raceRegistrationForm", data: { controller: "rider-form", action: "submit->rider-form#submit" }, class: "bg-white p-6 md:p-10 shadow-lg border border-slate-100" do |f| %>
-      <%= f.hidden_field :event_id, value: 2 %>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <%= f.label :name, "Имя *", class: "block text-sm font-semibold text-slate-700 mb-2" %>
