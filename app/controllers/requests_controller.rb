@@ -30,7 +30,7 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'pink',
-        image: 'pink.png',
+        image: 'pink.jpg',
         type: 'women_16_35'
       },
       {
