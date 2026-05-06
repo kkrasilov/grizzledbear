@@ -6,7 +6,7 @@
 
   <div class="flex flex-wrap justify-center gap-4">
     <% @riders.each do |info| %>
-      <%= render 'requests/rider_card', info: info %>
+      <%= render 'requests/shared/categories/rider_card', info: info %>
     <% end %>
   </div>
 

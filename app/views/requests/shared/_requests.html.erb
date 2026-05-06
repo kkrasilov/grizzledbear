@@ -3,7 +3,7 @@
     <div class="flex items-center gap-3">
       <h2 class="font-russo text-xl sm:text-2xl text-gray-900">УЧАСТНИКИ</h2>
       <div class="bg-teal-500 text-white font-bold font-russo text-lg sm:text-lg px-3 py-1 rounded-md">
-        <%= Request.count %>
+        <%= @requests.count %>
       </div>
     </div>
     <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
@@ -13,7 +13,7 @@
     <%
       # Сортируем категории: сначала с участниками, затем пустые
       categories_with_counts = RequestsHelper::CATEGORY_TITLES_WITHOUT_SMILES.map do |category_code, category_title|
-        count = Request.where(category_code: category_code).count
+        count = @requests.where(category_code: category_code).count
         [category_code, category_title, count]
       end
       sorted_categories = categories_with_counts.sort_by { |_, _, count| -count }
@@ -21,7 +21,7 @@
 
     <% sorted_categories.each do |category_code, category_title, count| %>
       <%
-        all_requests = Request.where(category_code: category_code).order(:created_at)
+        all_requests = @requests.where(category_code: category_code).order(:created_at)
         # Разделяем заявки: без команд и с командами
         requests_without_team = all_requests.where(team: [nil, ''])
         requests_with_team = all_requests.where.not(team: [nil, '']).group_by(&:team)
@@ -45,7 +45,7 @@
             <% requests_without_team.each do |request| %>
               <% counter += 1 %>
               <div class="flex flex-col">
-                <%= render 'requests/rider_request_card', request: request, counter: counter, category_code: category_code %>
+                <%= render 'requests/shared/requests/rider_card', request: request, counter: counter, category_code: category_code %>
               </div>
             <% end %>
             
@@ -60,7 +60,7 @@
                 <% team_requests.each do |request| %>
                   <% counter += 1 %>
                   <div class="flex flex-col">
-                    <%= render 'requests/rider_request_card', request: request, counter: counter, category_code: category_code %>
+                    <%= render 'requests/shared/requests/rider_card', request: request, counter: counter, category_code: category_code %>
                   </div>
                 <% end %>
               </div>
@@ -74,7 +74,7 @@
       </div>
     <% end %>
 
-    <% if Request.count == 0 %>
+    <% if @requests.count == 0 %>
       <div class="text-center py-16">
         <i class="fas fa-users text-slate-300 text-6xl mb-4"></i>
         <h3 class="text-lg font-semibold text-slate-600 font-exo">Пока нет зарегистрированных участников</h3>

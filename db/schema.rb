@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_04_26_170813) do
+ActiveRecord::Schema[7.0].define(version: 2026_05_06_111235) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,6 +20,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_04_26_170813) do
     t.string "kind", default: "pedal_storm", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "preview_title", default: "", null: false
+    t.string "preview_description", default: "", null: false
   end
 
   create_table "requests", force: :cascade do |t|
@@ -41,21 +43,5 @@ ActiveRecord::Schema[7.0].define(version: 2026_04_26_170813) do
     t.index ["event_id"], name: "index_requests_on_event_id"
   end
 
-  create_table "riders", force: :cascade do |t|
-    t.bigint "event_id", null: false
-    t.string "name", default: "", null: false
-    t.string "last_name", default: "", null: false
-    t.string "email", default: "", null: false
-    t.string "phone", default: "", null: false
-    t.date "birthday"
-    t.string "gender", default: "male"
-    t.string "category_title", default: "", null: false
-    t.boolean "accepted_rules", default: true, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["event_id"], name: "index_riders_on_event_id"
-  end
-
   add_foreign_key "requests", "events"
-  add_foreign_key "riders", "events"
 end
