@@ -1,7 +1,5 @@
 module Admin
   class RequestsController < ApplicationController
-    include RequestsHelper
-    
     http_basic_authenticate_with name: ENV.fetch('ADMIN_USERNAME', 'admin'),
                                   password: ENV.fetch('ADMIN_PASSWORD', 'password')
 
@@ -17,7 +15,6 @@ module Admin
         }
       end
     end
-
 
     def toggle_paid
       @request = Request.find(params[:id])
@@ -49,8 +46,7 @@ module Admin
     helper_method :filter_params
 
     def prepare_category_options
-      categories = Request.distinct.pluck(:category_code).compact.sort
-      categories.map { |key| [localized_category(key), key] }
+      Category.all.map { |cat| ["#{cat.title} (#{cat.age})", cat.id] }
     end
   end
 end

@@ -5,8 +5,8 @@
   </div>
 
   <div class="flex flex-wrap justify-center gap-4">
-    <% @riders.each do |info| %>
-      <%= render 'requests/shared/categories/rider_card', info: info %>
+    <% Array.wrap(@categories).each do |category| %>
+      <%= render 'requests/shared/categories/card', category: category %>
     <% end %>
   </div>
 

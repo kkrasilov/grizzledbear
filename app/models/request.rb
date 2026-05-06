@@ -1,15 +1,16 @@
 class Request < ApplicationRecord
   belongs_to :event
+  belongs_to :category
   
   before_save :upcase_team
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)
-    ["category_code", "event_id", "gender", "paid", "created_at"]
+    ["category_id", "event_id", "gender", "paid", "created_at"]
   end
 
   def self.ransackable_associations(auth_object = nil)
-    ["event"]
+    ["event", "category"]
   end
 
   enum gender: {
@@ -23,7 +24,7 @@ class Request < ApplicationRecord
   validates :phone, presence: true
   validates :birthday, presence: true
   validates :gender, presence: true
-  validates :category_code, presence: true
+  validates :category_id, presence: true
   validates :accepted_rules, acceptance: true
   
   private

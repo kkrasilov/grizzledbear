@@ -1,5 +1,6 @@
 class Event < ApplicationRecord
   has_many :requests, dependent: :destroy
+  has_many :categories, dependent: :destroy
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)

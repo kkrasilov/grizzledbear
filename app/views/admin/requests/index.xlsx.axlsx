@@ -52,7 +52,7 @@ wb.styles do |style|
         request.city.presence || '-',
         request.birthday,
         request.gender == 'male' ? 'Мужской' : 'Женский',
-        localized_category(request.category_code),
+        request.category&.title || '-',
         request.event.title,
         request.event.date_start,
         request.accepted_rules ? 'Да' : 'Нет',
