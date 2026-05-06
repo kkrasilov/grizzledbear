@@ -94,92 +94,84 @@
         <table class="min-w-full divide-y divide-slate-200">
           <thead class="bg-gradient-to-r from-slate-800 to-slate-700">
             <tr>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 №
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 ФИО
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Email
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Телефон
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Город
+              </th>
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Дата рождения
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Возраст
+              </th>
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Пол
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
-                Категория
-              </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Событие
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
-                Согласие
-              </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Оплачено
               </th>
-              <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Дата регистрации
               </th>
-              <th scope="col" class="px-6 py-4 text-center text-xs font-bold text-white uppercase tracking-wider font-exo">
+              <th scope="col" class="px-6 py-1 text-center text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Действия
               </th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-slate-100">
             <% @requests.each_with_index do |request, index| %>
-              <tr class="hover:bg-slate-50 transition-colors duration-150 <%= 'bg-slate-50/50' if index.even? %>">
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-900">
+              <tr class="<%= request.approved ? ('bg-slate-50/50' if index.even?) : 'bg-gray-300' %>">
+                <td class="px-6 py-1 whitespace-nowrap text-sm font-mono text-slate-900">
                   <%= index + 1 %>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-6 py-1 whitespace-nowrap">
                   <div class="flex items-center">
-                    <div class="flex-shrink-0 h-10 w-10 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center">
-                      <span class="text-white font-bold font-russo text-sm">
-                        <%= request.name[0].upcase %><%= request.last_name[0].upcase %>
-                      </span>
-                    </div>
-                    <div class="ml-4">
+                    <div class="ml-3">
                       <div class="text-sm font-semibold text-slate-900 font-exo">
                         <%= request.name %> <%= request.last_name %>
                       </div>
                     </div>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-6 py-1 whitespace-nowrap">
                   <div class="text-sm text-slate-900 font-exo"><%= request.email %></div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-6 py-1 whitespace-nowrap">
                   <div class="text-sm text-slate-900 font-exo"><%= request.phone %></div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-6 py-1 whitespace-nowrap">
+                  <div class="text-sm text-slate-900 font-exo"><%= request.city.presence || '-' %></div>
+                </td>
+                <td class="px-6 py-1 whitespace-nowrap">
                   <div class="text-sm text-slate-900 font-exo">
                     <%= request.birthday&.strftime('%d.%m.%Y') %>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <% if request.gender == 'male' %>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 font-exo">
-                      <i class="fas fa-mars mr-1"></i> Мужской
-                    </span>
-                  <% else %>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-800 font-exo">
-                      <i class="fas fa-venus mr-1"></i> Женский
-                    </span>
-                  <% end %>
+                <td class="px-6 py-1 whitespace-nowrap">
+                  <div class="text-sm text-slate-900 font-exo font-semibold">
+                    <%= ((Date.today - request.birthday).to_i / 365.25).floor if request.birthday %>
+                  </div>
                 </td>
-                <td class="px-6 py-4">
-                  <div class="text-sm text-slate-900 font-exo max-w-xs">
+                <td class="px-6 py-1 whitespace-nowrap">
+                  <div class="text-sm text-slate-900 font-exo truncate">
                     <%= localized_category(request.category_code) %>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-6 py-1 whitespace-nowrap">
                   <div class="text-sm font-semibold text-slate-900 font-exo">
                     <%= request.event.title %>
                   </div>
@@ -187,44 +179,39 @@
                     <%= request.event.date_start.strftime('%d.%m.%Y') %>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <% if request.accepted_rules %>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 font-exo">
-                      <i class="fas fa-check mr-1"></i> Да
-                    </span>
-                  <% else %>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 font-exo">
-                      <i class="fas fa-times mr-1"></i> Нет
-                    </span>
-                  <% end %>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-6 py-1 whitespace-nowrap">
                   <% if request.paid %>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 font-exo">
-                      <i class="fas fa-check-circle mr-1"></i> Да
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 font-exo">
+                      <i class="fas fa-check-circle"></i>
                     </span>
                   <% else %>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 font-exo">
-                      <i class="fas fa-clock mr-1"></i> Нет
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 font-exo">
+                      <i class="fas fa-clock"></i>
                     </span>
                   <% end %>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 font-exo">
+                <td class="px-6 py-1 whitespace-nowrap text-sm text-slate-500 font-exo">
                   <%= request.created_at.strftime('%d.%m.%Y %H:%M') %>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                  <div class="flex items-center justify-center gap-2">
+                <td class="px-6 py-1 whitespace-nowrap text-center text-sm font-medium">
+                  <div class="flex items-center justify-center gap-1">
+                    <% unless request.approved %>
+                      <%= button_to approve_admin_request_path(request), 
+                          method: :patch,
+                          class: "inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+                        <i class="fas fa-check"></i>
+                      <% end %>
+                    <% end %>
                     <%= button_to toggle_paid_admin_request_path(request), 
                         method: :patch,
-                        class: "inline-flex items-center px-4 py-2 #{request.paid ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'} text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
-                      <%= request.paid ? 'Отменить' : 'Оплата' %>
+                        class: "inline-flex items-center px-3 py-1 #{request.paid ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'} text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+                      <%= request.paid ? 'Отмена' : 'Оплата' %>
                     <% end %>
                     <%= button_to admin_request_path(request), 
                         method: :delete, 
                         data: { turbo_confirm: "Вы уверены, что хотите удалить #{request.name} #{request.last_name}?" },
-                        class: "inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
-                      <i class="fas fa-trash-alt mr-2"></i>
-                      Удалить
+                        class: "inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+                      <i class="fas fa-trash-alt"></i>
                     <% end %>
                   </div>
                 </td>

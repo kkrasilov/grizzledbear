@@ -30,7 +30,7 @@ class RequestsController < ApplicationController
         price: '700',
         price_max: '800',
         color: 'pink',
-        image: 'pink.png',
+        image: 'pink.jpg',
         type: 'women_16_35'
       },
       {
@@ -77,7 +77,12 @@ class RequestsController < ApplicationController
   end
 
   def create
-    @request = Request.new(request_params)
+    if request_params[:mtb].present?
+      head :ok
+      return
+    end
+
+    @request = Request.new(request_params.except(:mtb).merge(event: Event.last))
 
     if @request.save
       render json: { success: true, message: 'Заявка успешно отправлена!' }, status: :ok
@@ -91,6 +96,6 @@ class RequestsController < ApplicationController
 
   def request_params
     params.require(:request).permit(:name, :last_name, :email, :phone, :birthday, :gender, :category_code,
-                                  :event_id, :accepted_rules)
+                                  :accepted_rules, :city, :team, :mtb)
   end
 end

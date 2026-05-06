@@ -19,6 +19,16 @@ module RequestsHelper
     'sport_16' => 'Спорт (16+ лет, опытные)'
   }.freeze
 
+  CATEGORY_TITLES_WITHOUT_COLORS = {
+    "junior_9_12"=>"blue",
+    "junior_13_15"=>"black",
+    "women_16_35"=>"pink",
+    "lady_36"=>"red",
+    "men_16_39"=>"orange",
+    "veterans_40"=>"blue",
+    "sport_16"=>"red"
+  }.freeze
+
   def localized_category(category_key)
     CATEGORY_TITLES[category_key] || category_key
   end

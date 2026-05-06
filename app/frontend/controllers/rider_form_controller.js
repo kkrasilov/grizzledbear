@@ -21,8 +21,15 @@ export default class extends Controller {
       const data = await response.json()
 
       if (response.ok) {
-        this.showNotification(data.message, "success")
         form.reset()
+        // Open payment modal via Stimulus
+        const modal = document.querySelector('[data-controller="payment-modal"]')
+        if (modal) {
+          const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
+          if (controller) {
+            controller.open()
+          }
+        }
       } else {
         this.showNotification(data.message, "error")
       }

@@ -6,6 +6,7 @@ Rails.application.routes.draw do
     resources :requests, only: [:index, :destroy] do
       member do
         patch :toggle_paid
+        patch :approve
       end
     end
   end

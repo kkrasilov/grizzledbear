@@ -10,6 +10,13 @@ module.exports = {
     './app/frontend/components/**/*.js',
     './node_modules/preline/dist/*.js'
   ],
+  safelist: [
+    'border-r-blue-600',
+    'border-r-black-600',
+    'border-r-pink-600',
+    'border-r-red-600',
+    'border-r-orange-600',
+  ],
   theme: {
     fontFamily: {
       'sans': ["BlinkMacSystemFont", "Avenir Next", "Avenir",

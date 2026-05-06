@@ -1,87 +1,159 @@
 <!-- Countdown Banner -->
-<div class="w-full h-[40px] bg-gray-200/55 flex items-center justify-center">
-  <p class="text-gray font-exo text-sm uppercase tracking-wide">
+<div class="w-full min-h-[40px] bg-gray-200/55 flex items-center justify-center px-3 py-2">
+  <p class="text-gray font-exo text-xs sm:text-sm uppercase tracking-wide text-center leading-tight">
     До гонки осталось всего <span id="countdown" class="font-bold text-red-500 mx-2"></span>
   </p>
 </div>
 
-<header class="w-full h-[100px] bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
-  <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-full">
-      <div class="flex-shrink-0">
-        <%= link_to root_path do %>
-          <div class="flex items-center gap-4">
-            <%= vite_image_tag "images/logo_mini.png", class: 'w-[80px] h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
-            <span class="text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent hover:from-gray-700 hover:to-gray-500 transition-all font-russo">
-              GRIZZLEDBEAR
-            </span>
-          </div>
-        <% end %>
+<header class="w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-3 lg:gap-0 min-h-[100px] lg:h-[100px]">
+      <!-- Logo section -->
+      <div class="flex items-center justify-between w-full lg:w-auto">
+        <div class="flex-shrink min-w-0">
+          <%= link_to root_path do %>
+            <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+              <%= vite_image_tag "images/logo_mini.png", class: 'w-[60px] h-[38px] sm:w-[80px] sm:h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
+              <span class="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent transition-all font-russo">
+                GRIZZLEDBEAR
+              </span>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition-colors flex-shrink-0">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
       </div>
 
-      <nav class="hidden md:flex items-center space-x-8 font-system text-base">
-        <%= link_to root_path(anchor: 'registration'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+      <!-- Navigation (Desktop & Tablet) -->
+      <nav class="hidden md:flex items-center gap-4 lg:gap-8 font-system text-sm lg:text-base w-full lg:w-auto justify-center lg:justify-end">
+        <%= link_to root_path(anchor: 'registration'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
           Регистрация
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         <% end %>
-        <%= link_to root_path(anchor: 'time'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+        <%= link_to root_path(anchor: 'time'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
           Тайминг
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         <% end %>
-        <%= link_to root_path(anchor: 'track'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+        <%= link_to root_path(anchor: 'track'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
           Трасса
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         <% end %>
-        <%= link_to root_path(anchor: 'categories'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+        <%= link_to root_path(anchor: 'categories'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
           Категории
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         <% end %>
-        <%= link_to root_path(anchor: 'requests'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group" do %>
+        <%= link_to root_path(anchor: 'requests'), class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
           Участники
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         <% end %>
       </nav>
-
-      <!-- Mobile menu button -->
-      <button class="md:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition-colors">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
     </div>
+
+    <!-- Mobile Navigation Menu -->
+    <nav id="mobile-menu" class="md:hidden hidden w-full border-t border-gray-100 py-4">
+      <div class="flex flex-col gap-3">
+        <%= link_to root_path(anchor: 'registration'), class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false } do %>
+          Регистрация
+        <% end %>
+        <%= link_to root_path(anchor: 'time'), class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false } do %>
+          Тайминг
+        <% end %>
+        <%= link_to root_path(anchor: 'track'), class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false } do %>
+          Трасса
+        <% end %>
+        <%= link_to root_path(anchor: 'categories'), class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false } do %>
+          Категории
+        <% end %>
+        <%= link_to root_path(anchor: 'requests'), class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false } do %>
+          Участники
+        <% end %>
+      </div>
+    </nav>
   </div>
 </header>
 
+<script>
+  function initMobileMenu() {
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (!menuButton || !mobileMenu) {
+      return;
+    }
+
+    // Remove existing event listeners by cloning and replacing
+    const newMenuButton = menuButton.cloneNode(true);
+    menuButton.parentNode.replaceChild(newMenuButton, menuButton);
+
+    // Get icon references AFTER cloning
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    if (!menuIcon || !closeIcon) {
+      return;
+    }
+
+    newMenuButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      const isHidden = mobileMenu.classList.contains('hidden');
+      
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    });
+
+    // Close menu when clicking on a link
+    const menuLinks = mobileMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', initMobileMenu);
+  
+  // Re-initialize on Turbo navigation
+  document.addEventListener('turbo:load', initMobileMenu);
+</script>
+
 <!-- Event Info Bar -->
-<div class="bg-stone-900 h-[80px] w-full">
-  <div class="flex items-center justify-between h-full text-white px-40">
-    <div class="flex gap-6 border-b pb-2">
-      <div class="flex flex-col font-russo">
-        <span>24</span>
-        <span>МАЯ</span>
+<div class="bg-stone-900 min-h-[80px] w-full overflow-hidden">
+  <div class="flex items-center justify-start lg:justify-around gap-2 sm:gap-8 lg:gap-20 h-full text-white px-3 pl-10 md:px-20 lg:px-40 py-4">
+    <div class="flex gap-2 sm:gap-6 border-b pb-2 min-w-0 max-w-full">
+      <div class="flex flex-col font-russo text-base flex-shrink-0">
+        <span>30</span>
+        <span class="text-[10px] text-base">МАЯ</span>
       </div>
       <div class="flex flex-col font-system font-light">
         <span>2026 Первый этап</span>
-        <span>Нижний Тагил, Голый Камень</span>
+        <span>Нижний Тагил, Спартак</span>
       </div>
     </div>
-    <div class="flex gap-6 text-gray-400">
+    <div class="hidden lg:flex gap-6 text-gray-400">
       <div class="flex flex-col font-russo">
         <span>15</span>
         <span>АВГУСТА</span>
       </div>
       <div class="flex flex-col font-system font-light">
-        <span>2026 Второй этап</span>
-        <span>Нижний Тагил, Спартак</span>
-      </div>
-    </div>
-    <div class="flex gap-6 text-gray-400">
-      <div class="flex flex-col font-russo">
-        <span>17</span>
-        <span>СЕНТЯБРЯ</span>
-      </div>
-      <div class="flex flex-col font-system font-light">
-        <span>2026 Третий этап</span>
+        <span>2026 Ночная гонка</span>
         <span>Нижний Тагил, Спартак</span>
       </div>
     </div>

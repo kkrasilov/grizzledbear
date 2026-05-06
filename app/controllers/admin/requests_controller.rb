@@ -25,6 +25,12 @@ module Admin
       redirect_to admin_requests_path, notice: "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
     end
 
+    def approve
+      @request = Request.find(params[:id])
+      @request.update(approved: true)
+      redirect_to admin_requests_path, notice: 'Заявка подтверждена'
+    end
+
     def destroy
       @request = Request.find(params[:id])
       @request.destroy
