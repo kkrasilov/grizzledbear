@@ -1,0 +1,64 @@
+<div data-controller="results" class="relative h-screen bg-cover bg-center flex flex-col"
+     style="background-image: url(<%= vite_asset_path('images/protocol.jpg') %>)">
+  <!-- Dark overlay -->
+  <div class="absolute top-0 left-0 w-full h-2/4 bg-gradient-to-b from-black/70 to-transparent z-0"></div>
+
+  <!-- Header -->
+
+  <div class="relative z-10 text-white px-8 py-6">
+    <h1 class="text-3xl tracking-wide oswald">
+      КРУТИ ПЕДАЛИ Первый этап 2026
+    </h1>
+    <p class="text-sm opacity-80">Финальный протокол</p>
+  </div>
+
+  <!-- Category Selector -->
+  <div class="px-8 mb-4 z-10">
+    <div class="flex gap-2">
+      <% ["Elite Men", "Elite Women", "Junior"].each do |cat| %>
+        <button
+          data-action="click->results#changeCategory"
+          data-category="<%= cat %>"
+          class="px-4 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition"
+        >
+          <%= cat %>
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Results Table -->
+  <div class="flex-1 px-8 pb-8 w-9/12">
+    <div class="bg-black/30 backdrop-blur-md overflow-hidden">
+
+      <table class="w-full text-white text-sm">
+        <thead class="bg-white/10 text-left uppercase text-xs tracking-wider">
+        <tr>
+          <th class="px-4 py-3">#</th>
+          <th class="px-4 py-3">Rider</th>
+          <th class="px-4 py-3">Team</th>
+          <th class="px-4 py-3 text-right">Time</th>
+        </tr>
+        </thead>
+
+        <tbody data-results-target="table">
+        <!-- rows injected by JS -->
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+
+      <div class="flex justify-between items-center p-4 border-t border-white/10 text-white text-sm">
+        <button data-action="click->results#prev" class="px-3 py-1 bg-white/10 rounded hover:bg-white/20">
+          Prev
+        </button>
+
+        <span data-results-target="pageInfo"></span>
+
+        <button data-action="click->results#next" class="px-3 py-1 bg-white/10 rounded hover:bg-white/20">
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
