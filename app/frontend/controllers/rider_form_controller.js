@@ -35,6 +35,9 @@ export default class extends Controller {
               controller.open()
             }
           }
+          // Пересортировать категории (сначала с участниками)
+          this.resortCategories()
+          
           // Scroll to requests section
           setTimeout(() => {
             document.getElementById('requests')?.scrollIntoView({ behavior: 'smooth' })
@@ -83,5 +86,42 @@ export default class extends Controller {
     setTimeout(() => {
       notification.remove()
     }, 3500)
+  }
+
+  resortCategories() {
+    // Небольшая задержка, чтобы Turbo Stream обновил DOM
+    setTimeout(() => {
+      const container = document.querySelector('#requests .max-w-7xl')
+      if (!container) return
+
+      // Получаем все блоки категорий (исключая empty-message)
+      const categoryBlocks = Array.from(container.children).filter(child => {
+        return child.classList.contains('w-full') && 
+               child.classList.contains('md:w-10/12') &&
+               child.id !== 'empty-requests-message'
+      })
+      
+      if (categoryBlocks.length === 0) return
+      
+      // Сортируем: сначала с участниками (по убыванию), затем пустые
+      categoryBlocks.sort((a, b) => {
+        const countA = parseInt(a.querySelector('[id$="-count"]')?.textContent?.trim() || '0')
+        const countB = parseInt(b.querySelector('[id$="-count"]')?.textContent?.trim() || '0')
+        return countB - countA
+      })
+      
+      // Удаляем все блоки категорий из контейнера
+      categoryBlocks.forEach(block => block.remove())
+      
+      // Добавляем их обратно в отсортированном порядке (в начало)
+      const emptyMessage = container.querySelector('#empty-requests-message')
+      categoryBlocks.forEach(block => {
+        if (emptyMessage) {
+          container.insertBefore(block, emptyMessage)
+        } else {
+          container.appendChild(block)
+        }
+      })
+    }, 100)
   }
 }
