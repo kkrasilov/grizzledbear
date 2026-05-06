@@ -15,11 +15,46 @@ class RequestsController < ApplicationController
 
     @request = Request.new(request_params.except(:mtb))
 
-    if @request.save
-      render json: { success: true, message: 'Заявка успешно отправлена!' }, status: :ok
-    else
-      error_messages = @request.errors.full_messages.join(', ')
-      render json: { success: false, message: error_messages }, status: :unprocessable_entity
+    respond_to do |format|
+      if @request.save
+        format.turbo_stream do
+          # Перезагружаем весь список категории, чтобы правильно отсортировать по командам
+          category_requests = Request.where(category_id: @request.category_id).order(:created_at)
+          category_count = category_requests.count
+          total_count = Request.where(event_id: @request.event_id).count
+          
+          # Разделяем заявки: без команд и с командами
+          requests_without_team = category_requests.where(team: [nil, ''])
+          requests_with_team = category_requests.where.not(team: [nil, '']).group_by(&:team)
+          
+          streams = [
+            turbo_stream.update("category-#{@request.category_id}-riders",
+              partial: "requests/shared/requests/riders_list",
+              locals: { 
+                requests_without_team: requests_without_team,
+                requests_with_team: requests_with_team
+              }
+            ),
+            turbo_stream.update("category-#{@request.category_id}-count",
+              html: category_count
+            ),
+            turbo_stream.update("total-requests-count",
+              html: total_count
+            )
+          ]
+          
+          # Удаляем сообщение "Пока нет участников", если это первая заявка
+          if total_count == 1
+            streams << turbo_stream.remove("empty-requests-message")
+          end
+          
+          render turbo_stream: streams
+        end
+        format.json { render json: { success: true, message: 'Заявка успешно отправлена!' }, status: :ok }
+      else
+        error_messages = @request.errors.full_messages.join(', ')
+        format.json { render json: { success: false, message: error_messages }, status: :unprocessable_entity }
+      end
     end
   end
 

@@ -13,27 +13,42 @@ export default class extends Controller {
         body: formData,
         headers: {
           "X-Requested-With": "XMLHttpRequest",
-          "Accept": "application/json",
+          "Accept": "text/vnd.turbo-stream.html, application/json",
           "X-CSRF-Token": csrfToken
         }
       })
 
-      const data = await response.json()
-
-      if (response.ok) {
-        form.reset()
-        // Open payment modal via Stimulus
-        const modal = document.querySelector('[data-controller="payment-modal"]')
-        if (modal) {
-          const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
-          if (controller) {
-            controller.open()
+      const contentType = response.headers.get("content-type")
+      
+      if (contentType && contentType.includes("turbo-stream")) {
+        // Turbo Stream response - will be handled automatically
+        const text = await response.text()
+        if (response.ok) {
+          // Apply turbo stream updates
+          Turbo.renderStreamMessage(text)
+          form.reset()
+          // Open payment modal
+          const modal = document.querySelector('[data-controller="payment-modal"]')
+          if (modal) {
+            const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
+            if (controller) {
+              controller.open()
+            }
           }
+          // Scroll to requests section
+          setTimeout(() => {
+            document.getElementById('requests')?.scrollIntoView({ behavior: 'smooth' })
+          }, 300)
         }
       } else {
-        this.showNotification(data.message, "error")
+        // JSON response (for errors)
+        const data = await response.json()
+        if (!response.ok) {
+          this.showNotification(data.message, "error")
+        }
       }
     } catch (error) {
+      console.error('Form submission error:', error)
       this.showNotification("Произошла ошибка при отправке", "error")
     }
   }
