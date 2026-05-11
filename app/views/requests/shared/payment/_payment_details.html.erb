@@ -39,6 +39,6 @@
   </h5>
   <ul class="text-amber-800 text-xs space-y-1 list-disc list-inside">
     <li>Укажите ФИО участника в платеже</li>
-    <li>Оплата до 29 мая 2026 года до 21:00</li>
+    <li>Оплата до <%= I18n.l((@event.date_start - 1.day).to_date, format: :long) %> до 21:00</li>
   </ul>
 </div>
