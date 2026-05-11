@@ -54,6 +54,12 @@
           Участники
           <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
         <% end %>
+        <% if @event.protocol_title.present? %>
+          <%= link_to "/#{@event.protocol_title}", class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", download: @event.protocol_title do %>
+            Протокол
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+        <% end %>
       </nav>
     </div>
 
@@ -74,6 +80,12 @@
         <% end %>
         <%= link_to '#requests', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
           Участники
+        <% end %>
+        <% if @event.protocol_title.present? %>
+          <%= link_to "/#{@event.protocol_title}", class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", download: @event.protocol_title do %>
+            Протокол
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
         <% end %>
       </div>
     </nav>

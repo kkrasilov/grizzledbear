@@ -8,7 +8,8 @@ class AddCategoryIdToRequests < ActiveRecord::Migration[7.0]
       title: "Мала-хит дети 2026 - I",
       kind: "malachite_kids",
       preview_title: "МАЛА-ХИТ ДЕТИ",
-      preview_description: "Детская велогонка")
+      preview_description: "Детская велогонка",
+      protocol_title: 'Polozhenie_Mala-khit_deti_07_06_26.docx')
 
     Category.create(JSON.parse('cat.json'))
 

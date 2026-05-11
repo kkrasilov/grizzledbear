@@ -37,6 +37,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_05_06_160518) do
     t.datetime "updated_at", null: false
     t.string "preview_title", default: "", null: false
     t.string "preview_description", default: "", null: false
+    t.string "protocol_title", default: "", null: false
   end
 
   create_table "requests", force: :cascade do |t|
