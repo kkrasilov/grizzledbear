@@ -32,10 +32,7 @@
           <h3 class="font-russo text-lg sm:text-xl uppercase tracking-wider"><%= category_title %></h3>
           <div class="text-xs sm:text-sm font-exo opacity-75">Участников: <span id="category-<%= category_id %>-count"><%= count %></span></div>
         </div>
-        <!--•  font-russo - Russo One-->
-        <!--•  font-oswald - Oswald-->
-        <!--•  font-exo - Exo 2-->
-        <!--•  font-inter - Inter-->
+
         <!-- Riders List -->
         <div class="flex flex-col gap-1" id="category-<%= category_id %>-riders">
           <%= render 'requests/shared/requests/riders_list',
