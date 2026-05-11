@@ -32,7 +32,7 @@
   </head>
 
   <body>
-  <%= render 'layouts/header' %>
+  <%= render @admin ? 'layouts/admin_header' : 'layouts/header' %>
   <%= yield %>
   <%= render 'layouts/footer' %>
   </body>

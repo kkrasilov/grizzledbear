@@ -1,8 +1,5 @@
 module Admin
-  class RequestsController < ApplicationController
-    http_basic_authenticate_with name: ENV.fetch('ADMIN_USERNAME', 'admin'),
-                                  password: ENV.fetch('ADMIN_PASSWORD', 'password')
-
+  class RequestsController < BaseController
     def index
       @q = Request.includes(:event).ransack(ransack_params)
       @requests = @q.result.order(created_at: :desc)

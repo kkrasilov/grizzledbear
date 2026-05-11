@@ -1,0 +1,61 @@
+<header class="w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm" data-controller="mobile-menu">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-3 lg:gap-0 min-h-[100px] lg:h-[100px]">
+      <!-- Logo section -->
+      <div class="flex items-center justify-between w-full lg:w-auto">
+        <div class="flex-shrink min-w-0">
+          <%= link_to root_path do %>
+            <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+              <%= vite_image_tag "images/logo_mini.png", class: 'w-[60px] h-[38px] sm:w-[80px] sm:h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
+              <span class="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent transition-all font-russo">
+                GRIZZLEDBEAR
+              </span>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button data-action="click->mobile-menu#toggle" class="md:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition-colors flex-shrink-0">
+          <svg data-mobile-menu-target="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg data-mobile-menu-target="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation (Desktop & Tablet) -->
+      <nav class="hidden md:flex items-center gap-4 lg:gap-8 font-system text-sm lg:text-base w-full lg:w-auto justify-center lg:justify-end">
+        <%= link_to admin_requests_path, class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+          Заявки
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to '#', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+          Протоколы
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to root_path, class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+          Крути педали
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+        <%= link_to malachite_kids_path, class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+          Мала-хит дети
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% end %>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <nav data-mobile-menu-target="menu" class="md:hidden hidden w-full border-t border-gray-100 py-4">
+      <div class="flex flex-col gap-3">
+        <%= link_to '#registration', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+          Заявки
+        <% end %>
+        <%= link_to '#time', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+          Протоколы
+        <% end %>
+      </div>
+    </nav>
+  </div>
+</header>
