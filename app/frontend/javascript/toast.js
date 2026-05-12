@@ -13,11 +13,17 @@ function info(message) {
 function show(type, message) {
   const body = document.body;
 
-  // Создаем контейнер для toast'ов если его нет
-  if (body && !body.contains(document.querySelector('.toast-container'))) {
-    const toastContainer = document.createElement('div');
-    toastContainer.classList.add('toast-container', 'fixed', 'top-4', 'right-4', 'z-50', 'flex', 'flex-col', 'gap-2');
+  // Ищем контейнер для toast'ов
+  let toastContainer = document.getElementById('toast-container') || document.querySelector('.toast-container');
+  
+  if (!toastContainer) {
+    toastContainer = document.createElement('div');
+    toastContainer.id = 'toast-container';
+    toastContainer.style.cssText = 'position: fixed; top: 1rem; right: 1rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none;';
     body.append(toastContainer);
+  } else {
+    // Добавляем стили к существующему контейнеру
+    toastContainer.style.cssText = 'position: fixed; top: 1rem; right: 1rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none;';
   }
 
   const toast = document.createElement('div');
@@ -35,6 +41,7 @@ function show(type, message) {
 
   // Базовые стили
   toast.classList.add('toast', 'flex', 'items-center', 'p-4', 'mb-2', 'text-sm', 'rounded-lg', 'shadow-lg', 'border-l-4', 'transition-all', 'duration-300', 'max-w-md');
+  toast.style.pointerEvents = 'auto';
   
   // Стили в зависимости от типа
   if (type === 'success') {
@@ -81,7 +88,7 @@ function show(type, message) {
   // Обработчик закрытия
   toast.querySelector('.close-toast')?.addEventListener('click', remove);
 
-  document.querySelector('.toast-container')?.append(toast);
+  toastContainer.append(toast);
 
   // Анимация появления
   setTimeout(() => toast.classList.add('toast-visible'), 10);

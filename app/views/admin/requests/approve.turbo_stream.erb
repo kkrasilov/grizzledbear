@@ -2,6 +2,8 @@
   <%= render 'request_row', request: @request, index: 0 %>
 <% end %>
 
-<%= turbo_stream.update "toast-container" do %>
-  <%= render 'shared/toast' %>
+<% if @notice %>
+  <%= turbo_stream.append "toast-container" do %>
+    <div data-toast-trigger="true" data-message="<%= @notice %>" style="display: none;"></div>
+  <% end %>
 <% end %>

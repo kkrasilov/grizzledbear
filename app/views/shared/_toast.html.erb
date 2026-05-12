@@ -1,8 +1,4 @@
-<div id="toast-container">
-  <% if notice.present? || alert.present? %>
-    <div data-controller="toast" 
-         data-notice="<%= notice %>" 
-         data-alert="<%= alert %>" 
-         class="hidden"></div>
-  <% end %>
-</div>
+<div data-controller="toast" 
+     data-notice="<%= notice %>" 
+     data-alert="<%= alert %>" 
+     class="hidden"></div>

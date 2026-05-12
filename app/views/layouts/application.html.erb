@@ -31,8 +31,10 @@
     <%= vite_javascript_tag 'application' %>
   </head>
 
-  <body>
-  <%= render 'shared/toast' %>
+  <body data-turbo="true">
+  <div id="toast-container">
+    <%= render 'shared/toast' if notice.present? || alert.present? %>
+  </div>
   <%= render @admin ? 'layouts/admin_header' : 'layouts/header' %>
   <%= yield %>
   <%= render 'layouts/footer' %>

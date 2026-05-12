@@ -65,8 +65,8 @@
   <td class="px-6 py-1 whitespace-nowrap text-center text-sm font-medium">
     <div class="flex items-center justify-center gap-1">
       <% unless request.approved %>
-        <%= button_to approve_admin_request_path(request), 
-            method: :patch,
+        <%= link_to approve_admin_request_path(request), 
+            data: { turbo_method: :patch },
             class: "inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
           <i class="fas fa-check"></i>
         <% end %>
@@ -75,14 +75,13 @@
           class: "inline-flex items-center px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
         <i class="fas fa-edit"></i>
       <% end %>
-      <%= button_to toggle_paid_admin_request_path(request), 
-          method: :patch,
+      <%= link_to toggle_paid_admin_request_path(request), 
+          data: { turbo_method: :patch },
           class: "inline-flex items-center px-3 py-1 #{request.paid ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'} text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
         <%= request.paid ? 'Отмена' : 'Оплата' %>
       <% end %>
-      <%= button_to admin_request_path(request), 
-          method: :delete, 
-          data: { turbo_confirm: "Вы уверены, что хотите удалить #{request.name} #{request.last_name}?" },
+      <%= link_to admin_request_path(request), 
+          data: { turbo_method: :delete, turbo_confirm: "Вы уверены, что хотите удалить #{request.name} #{request.last_name}?" },
           class: "inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
         <i class="fas fa-trash-alt"></i>
       <% end %>
