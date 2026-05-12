@@ -19,13 +19,25 @@ module Admin
     def toggle_paid
       @request = Request.find(params[:id])
       @request.update(paid: !@request.paid)
-      redirect_to admin_requests_path(q: session[:admin_filters]), notice: "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
+      
+      respond_to do |format|
+        format.turbo_stream do
+          flash.now[:notice] = "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
+        end
+        format.html { redirect_to admin_requests_path(q: session[:admin_filters]), notice: "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}" }
+      end
     end
 
     def approve
       @request = Request.find(params[:id])
       @request.update(approved: true)
-      redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка подтверждена'
+      
+      respond_to do |format|
+        format.turbo_stream do
+          flash.now[:notice] = 'Заявка подтверждена'
+        end
+        format.html { redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка подтверждена' }
+      end
     end
 
     def edit
@@ -45,7 +57,13 @@ module Admin
     def destroy
       @request = Request.find(params[:id])
       @request.destroy
-      redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка успешно удалена'
+      
+      respond_to do |format|
+        format.turbo_stream do
+          flash.now[:notice] = 'Заявка успешно удалена'
+        end
+        format.html { redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка успешно удалена' }
+      end
     end
 
     private

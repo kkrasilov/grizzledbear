@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "request_#{@request.id}" do %>
+  <%= render 'request_row', request: @request, index: 0 %>
+<% end %>
+
+<%= turbo_stream.update "toast-container" do %>
+  <%= render 'shared/toast' %>
+<% end %>

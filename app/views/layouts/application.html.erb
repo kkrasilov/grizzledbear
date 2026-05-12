@@ -32,6 +32,7 @@
   </head>
 
   <body>
+  <%= render 'shared/toast' %>
   <%= render @admin ? 'layouts/admin_header' : 'layouts/header' %>
   <%= yield %>
   <%= render 'layouts/footer' %>
