@@ -2,14 +2,16 @@ module Admin
   class RequestsController < BaseController
     def index
       @q = Request.includes(:event).ransack(ransack_params)
-      @requests = @q.result.order(created_at: :desc)
       @category_options = prepare_category_options
 
       respond_to do |format|
-        format.html
-        format.xlsx {
+        format.html do
+          @requests = @q.result.order(created_at: :desc).page(params[:page]).per(15)
+        end
+        format.xlsx do
+          @requests = @q.result.order(created_at: :desc)
           response.headers['Content-Disposition'] = "attachment; filename=requests_#{Time.current.strftime('%Y%m%d_%H%M%S')}.xlsx"
-        }
+        end
       end
     end
 

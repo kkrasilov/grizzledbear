@@ -15,7 +15,7 @@
           <% end %>
           <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200">
             <div class="text-sm font-exo text-slate-500">Всего заявок</div>
-            <div class="text-3xl font-russo font-bold text-teal-600"><%= @requests.count %></div>
+            <div class="text-3xl font-russo font-bold text-teal-600"><%= @requests.total_count %></div>
           </div>
         </div>
       </div>
@@ -139,7 +139,7 @@
             <% @requests.each_with_index do |request, index| %>
               <tr class="<%= request.approved ? ('bg-slate-50/50' if index.even?) : 'bg-gray-300' %>">
                 <td class="px-6 py-1 whitespace-nowrap text-sm font-mono text-slate-900">
-                  <%= index + 1 %>
+                  <%= (@requests.current_page - 1) * @requests.limit_value + index + 1 %>
                 </td>
                 <td class="px-6 py-1 whitespace-nowrap">
                   <div class="flex items-center">
@@ -237,6 +237,17 @@
         </div>
       <% end %>
     </div>
+
+    <!-- Pagination -->
+    <% if @requests.present? %>
+      <div class="mt-6 flex items-center justify-center">
+        <%= paginate @requests, 
+            outer_window: 2, 
+            inner_window: 2,
+            param_name: :page,
+            params: { q: filter_params[:q] } %>
+      </div>
+    <% end %>
 
     <!-- Footer Info -->
     <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">
