@@ -1,6 +1,7 @@
 module Admin
   class RequestsController < BaseController
     def index
+      session[:admin_filters] = params[:q] if params[:q].present?
       @q = Request.includes(:event).ransack(ransack_params)
       @category_options = prepare_category_options
 
@@ -18,19 +19,32 @@ module Admin
     def toggle_paid
       @request = Request.find(params[:id])
       @request.update(paid: !@request.paid)
-      redirect_to admin_requests_path, notice: "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
+      redirect_to admin_requests_path(q: session[:admin_filters]), notice: "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
     end
 
     def approve
       @request = Request.find(params[:id])
       @request.update(approved: true)
-      redirect_to admin_requests_path, notice: 'Заявка подтверждена'
+      redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка подтверждена'
+    end
+
+    def edit
+      @request = Request.find(params[:id])
+    end
+
+    def update
+      @request = Request.find(params[:id])
+      if @request.update(request_params)
+        redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка успешно обновлена'
+      else
+        render :edit, status: :unprocessable_entity
+      end
     end
 
     def destroy
       @request = Request.find(params[:id])
       @request.destroy
-      redirect_to admin_requests_path, notice: 'Заявка успешно удалена'
+      redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка успешно удалена'
     end
 
     private
@@ -46,6 +60,13 @@ module Admin
 
     def prepare_category_options
       Category.all.map { |cat| ["#{cat.title} (#{cat.age})", cat.id] }
+    end
+
+    def request_params
+      params.require(:request).permit(
+        :name, :last_name, :email, :phone, :birthday, :gender,
+        :city, :team, :category_id, :event_id, :paid, :approved
+      )
     end
   end
 end

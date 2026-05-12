@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
-    resources :requests, only: [:index, :destroy] do
+    resources :requests, only: [:index, :edit, :update, :destroy] do
       member do
         patch :toggle_paid
         patch :approve

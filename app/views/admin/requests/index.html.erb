@@ -210,6 +210,10 @@
                         <i class="fas fa-check"></i>
                       <% end %>
                     <% end %>
+                    <%= link_to edit_admin_request_path(request), 
+                        class: "inline-flex items-center px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+                      <i class="fas fa-edit"></i>
+                    <% end %>
                     <%= button_to toggle_paid_admin_request_path(request), 
                         method: :patch,
                         class: "inline-flex items-center px-3 py-1 #{request.paid ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'} text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
