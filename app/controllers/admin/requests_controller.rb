@@ -1,7 +1,7 @@
 module Admin
   class RequestsController < BaseController
     def index
-      session[:admin_filters] = params[:q] if params[:q].present?
+      session[:admin_filters] = params[:q].to_unsafe_h if params[:q].present?
       @q = Request.includes(:event).ransack(ransack_params)
       @category_options = prepare_category_options
 
@@ -30,6 +30,7 @@ module Admin
 
     def edit
       @request = Request.find(params[:id])
+      session[:admin_filters] = params[:q].to_unsafe_h if params[:q].present?
     end
 
     def update
