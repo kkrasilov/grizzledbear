@@ -40,6 +40,7 @@ module Admin
 
     def edit
       @request = Request.find(params[:id])
+      @categories = @request.event.categories
       session[:admin_filters] = params[:q].to_unsafe_h if params[:q].present?
     end
 
