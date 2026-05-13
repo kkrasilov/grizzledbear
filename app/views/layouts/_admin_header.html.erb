@@ -5,11 +5,20 @@
       <div class="flex items-center justify-between w-full lg:w-auto">
         <div class="flex-shrink min-w-0">
           <%= link_to root_path do %>
-            <div class="flex items-center gap-2 sm:gap-4 min-w-0">
-              <%= vite_image_tag "images/logo_mini.png", class: 'w-[60px] h-[38px] sm:w-[80px] sm:h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
+            <div class="flex items-center gap-4">
+              <div>
+                <%= vite_image_tag "images/logo_mini.png", class: 'w-[60px] h-[38px] sm:w-[80px] sm:h-[50px]', alt: 'GRIZZLEDBEAR logo' %>
+              </div>
+              <div>
+                <div>
               <span class="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-red-900 to-red-800 bg-clip-text text-transparent transition-all font-russo">
                 GRIZZLEDBEAR
               </span>
+                </div>
+                <div class="text-xs uppercase tracking-[0.3em] text-gray-900">
+                  Ural MTB MultiTeam
+                </div>
+              </div>
             </div>
           <% end %>
         </div>
