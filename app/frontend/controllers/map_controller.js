@@ -3,7 +3,9 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   connect() {
     // Инициализация карты с OpenStreetMap (полностью бесплатно, без токенов)
-    const map = L.map(this.element).setView([57.88, 59.89], 13)
+    const map = L.map(this.element, {
+      attributionControl: false
+    }).setView([57.88, 59.89], 13)
 
     // Слой карты OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
