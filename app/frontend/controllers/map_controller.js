@@ -19,13 +19,13 @@ export default class extends Controller {
         const parser = new DOMParser()
         const gpx = parser.parseFromString(gpxData, 'text/xml')
         
-        // Получаем все точки маршрута
-        const rtepts = gpx.querySelectorAll('rtept')
+        // Получаем все точки трека
+        const trkpts = gpx.querySelectorAll('trkpt')
         const latlngs = []
         
-        rtepts.forEach(rtept => {
-          const lat = parseFloat(rtept.getAttribute('lat'))
-          const lon = parseFloat(rtept.getAttribute('lon'))
+        trkpts.forEach(trkpt => {
+          const lat = parseFloat(trkpt.getAttribute('lat'))
+          const lon = parseFloat(trkpt.getAttribute('lon'))
           latlngs.push([lat, lon])
         })
         
