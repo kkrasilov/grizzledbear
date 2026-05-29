@@ -1,11 +1,16 @@
 <%= render 'requests/partials/event_dates' %>
 
+<%#= render 'requests/partials/protocol' %>
 <div class="flex flex-col gap-20 overflow-x-hidden" data-controller="category-selector">
   <%= render 'requests/shared/preview' %>
   <%= render 'requests/partials/org' %>
   <%#= render 'requests/partials/map' %>
   <%= render 'requests/shared/categories' %>
-  <%= render 'requests/shared/form' %>
+   <% if Time.zone.now < Time.zone.parse("2026-05-29 21:00") %>
+      <%= render 'requests/shared/form' %>
+   <% else %>
+      <%= render 'requests/shared/form_end' %>
+   <% end %>
   <%= render 'requests/shared/requests' %>
   <%= render 'requests/partials/faq' %>
 </div>
