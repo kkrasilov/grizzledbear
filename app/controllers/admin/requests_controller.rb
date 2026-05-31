@@ -1,40 +1,67 @@
 module Admin
-  class RequestsController < ApplicationController
-    include RequestsHelper
-    
-    http_basic_authenticate_with name: ENV.fetch('ADMIN_USERNAME', 'admin'),
-                                  password: ENV.fetch('ADMIN_PASSWORD', 'password')
-
+  class RequestsController < BaseController
     def index
+      session[:admin_filters] = params[:q].to_unsafe_h if params[:q].present?
       @q = Request.includes(:event).ransack(ransack_params)
-      @requests = @q.result.order(created_at: :desc)
       @category_options = prepare_category_options
 
       respond_to do |format|
-        format.html
-        format.xlsx {
+        format.html do
+          @requests = @q.result.order(created_at: :desc).page(params[:page]).per(15)
+        end
+        format.xlsx do
+          @requests = @q.result.order(created_at: :desc)
           response.headers['Content-Disposition'] = "attachment; filename=requests_#{Time.current.strftime('%Y%m%d_%H%M%S')}.xlsx"
-        }
+        end
       end
     end
-
 
     def toggle_paid
       @request = Request.find(params[:id])
       @request.update(paid: !@request.paid)
-      redirect_to admin_requests_path, notice: "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
+      @notice = "Статус оплаты изменен на #{@request.paid ? 'Оплачено' : 'Не оплачено'}"
+      
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to admin_requests_path(q: session[:admin_filters]), notice: @notice }
+      end
     end
 
     def approve
       @request = Request.find(params[:id])
       @request.update(approved: true)
-      redirect_to admin_requests_path, notice: 'Заявка подтверждена'
+      @notice = 'Заявка подтверждена'
+      
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to admin_requests_path(q: session[:admin_filters]), notice: @notice }
+      end
+    end
+
+    def edit
+      @request = Request.find(params[:id])
+      @categories = @request.event.categories
+      session[:admin_filters] = params[:q].to_unsafe_h if params[:q].present?
+    end
+
+    def update
+      @request = Request.find(params[:id])
+      if @request.update(request_params)
+        redirect_to admin_requests_path(q: session[:admin_filters]), notice: 'Заявка успешно обновлена'
+      else
+        render :edit, status: :unprocessable_entity
+      end
     end
 
     def destroy
       @request = Request.find(params[:id])
       @request.destroy
-      redirect_to admin_requests_path, notice: 'Заявка успешно удалена'
+      @notice = 'Заявка успешно удалена'
+      
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to admin_requests_path(q: session[:admin_filters]), notice: @notice }
+      end
     end
 
     private
@@ -49,8 +76,14 @@ module Admin
     helper_method :filter_params
 
     def prepare_category_options
-      categories = Request.distinct.pluck(:category_code).compact.sort
-      categories.map { |key| [localized_category(key), key] }
+      Category.all.map { |cat| ["#{cat.title} (#{cat.age})", cat.id] }
+    end
+
+    def request_params
+      params.require(:request).permit(
+        :name, :last_name, :email, :phone, :birthday, :gender,
+        :city, :team, :category_id, :event_id, :paid, :approved
+      )
     end
   end
 end

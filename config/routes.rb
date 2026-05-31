@@ -2,12 +2,23 @@ Rails.application.routes.draw do
   root "requests#index"
   resources :requests, only: :create
 
+  namespace :malachite do
+    resources :kids, only: :index
+  end
+
   namespace :admin do
-    resources :requests, only: [:index, :destroy] do
+    resources :requests, only: [:index, :edit, :update, :destroy] do
       member do
         patch :toggle_paid
         patch :approve
       end
     end
   end
+
+  # resources :marathon, controller: :marathon, only: :index
+
+  # Error pages
+  match "/404", to: "errors#not_found", via: :all
+  match "/422", to: "errors#unprocessable_entity", via: :all
+  match "/500", to: "errors#internal_server_error", via: :all
 end

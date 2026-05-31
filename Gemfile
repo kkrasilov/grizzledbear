@@ -22,6 +22,7 @@ gem 'vite_rails'
 gem 'ransack'
 gem 'caxlsx'
 gem 'caxlsx_rails'
+gem 'kaminari'
 
 group :development, :test do
   gem 'letter_opener'

@@ -1,0 +1,90 @@
+<tr id="request_<%= request.id %>" class="<%= request.approved ? ('bg-slate-50/50' if index.even?) : 'bg-gray-300' %>">
+  <td class="px-6 py-1 whitespace-nowrap text-sm font-mono text-slate-900">
+    <%= index + 1 %>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="flex items-center">
+      <div class="ml-3">
+        <div class="text-sm font-semibold text-slate-900 font-exo">
+          <%= request.name %> <%= request.last_name %>
+        </div>
+      </div>
+    </div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo"><%= request.email %></div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo"><%= request.phone %></div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo"><%= request.city.presence || '-' %></div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo">
+      <%= request.birthday&.strftime('%d.%m.%Y') %>
+    </div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo font-semibold">
+      <%= ((Date.today - request.birthday).to_i / 365.25).floor if request.birthday %>
+    </div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo">
+      <%= request.gender == 'male' ? 'М' : 'Ж' %>
+    </div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm text-slate-900 font-exo truncate">
+      <%= request.category&.title || '-' %>
+    </div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <div class="text-sm font-semibold text-slate-900 font-exo">
+      <%= request.event.title %>
+    </div>
+    <div class="text-xs text-slate-500 font-exo">
+      <%= request.event.date_start.strftime('%d.%m.%Y') %>
+    </div>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap">
+    <% if request.paid %>
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 font-exo">
+        <i class="fas fa-check-circle"></i>
+      </span>
+    <% else %>
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 font-exo">
+        <i class="fas fa-clock"></i>
+      </span>
+    <% end %>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap text-sm text-slate-500 font-exo">
+    <%= request.created_at.strftime('%d.%m.%Y %H:%M') %>
+  </td>
+  <td class="px-6 py-1 whitespace-nowrap text-center text-sm font-medium">
+    <div class="flex items-center justify-center gap-1">
+      <% unless request.approved %>
+        <%= link_to approve_admin_request_path(request), 
+            data: { turbo_method: :patch },
+            class: "inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+          <i class="fas fa-check"></i>
+        <% end %>
+      <% end %>
+      <%= link_to edit_admin_request_path(request, q: session[:admin_filters]), 
+          class: "inline-flex items-center px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+        <i class="fas fa-edit"></i>
+      <% end %>
+      <%= link_to toggle_paid_admin_request_path(request), 
+          data: { turbo_method: :patch },
+          class: "inline-flex items-center px-3 py-1 #{request.paid ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'} text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+        <%= request.paid ? 'Отмена' : 'Оплата' %>
+      <% end %>
+      <%= link_to admin_request_path(request), 
+          data: { turbo_method: :delete, turbo_confirm: "Вы уверены, что хотите удалить #{request.name} #{request.last_name}?" },
+          class: "inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
+        <i class="fas fa-trash-alt"></i>
+      <% end %>
+    </div>
+  </td>
+</tr>

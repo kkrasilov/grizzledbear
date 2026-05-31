@@ -3,7 +3,9 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   connect() {
     // Инициализация карты с OpenStreetMap (полностью бесплатно, без токенов)
-    const map = L.map(this.element).setView([57.88, 59.89], 13)
+    const map = L.map(this.element, {
+      attributionControl: false
+    }).setView([57.88, 59.89], 13)
 
     // Слой карты OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -19,13 +21,13 @@ export default class extends Controller {
         const parser = new DOMParser()
         const gpx = parser.parseFromString(gpxData, 'text/xml')
         
-        // Получаем все точки маршрута
-        const rtepts = gpx.querySelectorAll('rtept')
+        // Получаем все точки трека
+        const trkpts = gpx.querySelectorAll('trkpt')
         const latlngs = []
         
-        rtepts.forEach(rtept => {
-          const lat = parseFloat(rtept.getAttribute('lat'))
-          const lon = parseFloat(rtept.getAttribute('lon'))
+        trkpts.forEach(trkpt => {
+          const lat = parseFloat(trkpt.getAttribute('lat'))
+          const lon = parseFloat(trkpt.getAttribute('lon'))
           latlngs.push([lat, lon])
         })
         

@@ -1,0 +1,7 @@
+<%= turbo_stream.remove "request_#{@request.id}" %>
+
+<% if @notice %>
+  <%= turbo_stream.append "toast-container" do %>
+    <div data-toast-trigger="true" data-message="<%= @notice %>" style="display: none;"></div>
+  <% end %>
+<% end %>

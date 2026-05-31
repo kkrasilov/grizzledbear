@@ -4,7 +4,7 @@
     <div class="mb-8">
       <div class="flex items-center justify-between">
         <div>
-          <h1 class="text-4xl font-russo font-bold text-slate-900 mb-2">Админка Заявок</h1>
+          <h1 class="text-4xl font-russo font-bold text-slate-900 mb-2">Заявки</h1>
           <p class="text-slate-600 font-exo">Управление зарегистрированными заявками</p>
         </div>
         <div class="flex items-center gap-4">
@@ -15,20 +15,11 @@
           <% end %>
           <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200">
             <div class="text-sm font-exo text-slate-500">Всего заявок</div>
-            <div class="text-3xl font-russo font-bold text-teal-600"><%= @requests.count %></div>
+            <div class="text-3xl font-russo font-bold text-teal-600"><%= @requests.total_count %></div>
           </div>
         </div>
-      </div>
     </div>
-
-    <% if notice %>
-      <div class="mb-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-lg shadow-sm">
-        <div class="flex items-center">
-          <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
-          <p class="text-green-800 font-exo"><%= notice %></p>
-        </div>
-      </div>
-    <% end %>
+  </div>
 
     <!-- Filters -->
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
@@ -38,10 +29,10 @@
             <label class="block text-sm font-semibold text-slate-700 mb-2 font-exo">
               <i class="fas fa-tag text-teal-600 mr-2"></i>Категория
             </label>
-            <%= f.select :category_code_eq, 
+            <%= f.select :category_id_eq, 
                 options_for_select(
                   @category_options,
-                  filter_params.dig(:q, :category_code_eq)
+                  filter_params.dig(:q, :category_id_eq)
                 ),
                 { include_blank: 'Все категории' },
                 { class: "w-full px-4 py-3 text-base border-2 border-slate-200 bg-white rounded-lg transition-all outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-100 font-exo" } %>
@@ -119,6 +110,9 @@
                 Пол
               </th>
               <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
+                Категория
+              </th>
+              <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
                 Событие
               </th>
               <th scope="col" class="px-6 py-1 text-left text-xs font-bold text-white uppercase tracking-wider font-exo">
@@ -134,88 +128,7 @@
           </thead>
           <tbody class="bg-white divide-y divide-slate-100">
             <% @requests.each_with_index do |request, index| %>
-              <tr class="<%= request.approved ? ('bg-slate-50/50' if index.even?) : 'bg-gray-300' %>">
-                <td class="px-6 py-1 whitespace-nowrap text-sm font-mono text-slate-900">
-                  <%= index + 1 %>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="flex items-center">
-                    <div class="ml-3">
-                      <div class="text-sm font-semibold text-slate-900 font-exo">
-                        <%= request.name %> <%= request.last_name %>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm text-slate-900 font-exo"><%= request.email %></div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm text-slate-900 font-exo"><%= request.phone %></div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm text-slate-900 font-exo"><%= request.city.presence || '-' %></div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm text-slate-900 font-exo">
-                    <%= request.birthday&.strftime('%d.%m.%Y') %>
-                  </div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm text-slate-900 font-exo font-semibold">
-                    <%= ((Date.today - request.birthday).to_i / 365.25).floor if request.birthday %>
-                  </div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm text-slate-900 font-exo truncate">
-                    <%= localized_category(request.category_code) %>
-                  </div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <div class="text-sm font-semibold text-slate-900 font-exo">
-                    <%= request.event.title %>
-                  </div>
-                  <div class="text-xs text-slate-500 font-exo">
-                    <%= request.event.date_start.strftime('%d.%m.%Y') %>
-                  </div>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap">
-                  <% if request.paid %>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 font-exo">
-                      <i class="fas fa-check-circle"></i>
-                    </span>
-                  <% else %>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 font-exo">
-                      <i class="fas fa-clock"></i>
-                    </span>
-                  <% end %>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap text-sm text-slate-500 font-exo">
-                  <%= request.created_at.strftime('%d.%m.%Y %H:%M') %>
-                </td>
-                <td class="px-6 py-1 whitespace-nowrap text-center text-sm font-medium">
-                  <div class="flex items-center justify-center gap-1">
-                    <% unless request.approved %>
-                      <%= button_to approve_admin_request_path(request), 
-                          method: :patch,
-                          class: "inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
-                        <i class="fas fa-check"></i>
-                      <% end %>
-                    <% end %>
-                    <%= button_to toggle_paid_admin_request_path(request), 
-                        method: :patch,
-                        class: "inline-flex items-center px-3 py-1 #{request.paid ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'} text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
-                      <%= request.paid ? 'Отмена' : 'Оплата' %>
-                    <% end %>
-                    <%= button_to admin_request_path(request), 
-                        method: :delete, 
-                        data: { turbo_confirm: "Вы уверены, что хотите удалить #{request.name} #{request.last_name}?" },
-                        class: "inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded transition-all duration-150 shadow-sm hover:shadow-md active:scale-95 font-exo" do %>
-                      <i class="fas fa-trash-alt"></i>
-                    <% end %>
-                  </div>
-                </td>
-              </tr>
+              <%= render 'request_row', request: request, index: (@requests.current_page - 1) * @requests.limit_value + index %>
             <% end %>
           </tbody>
         </table>
@@ -229,6 +142,17 @@
         </div>
       <% end %>
     </div>
+
+    <!-- Pagination -->
+    <% if @requests.present? %>
+      <div class="mt-6 flex items-center justify-center">
+        <%= paginate @requests, 
+            outer_window: 2, 
+            inner_window: 2,
+            param_name: :page,
+            params: { q: filter_params[:q] } %>
+      </div>
+    <% end %>
 
     <!-- Footer Info -->
     <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">

@@ -13,27 +13,45 @@ export default class extends Controller {
         body: formData,
         headers: {
           "X-Requested-With": "XMLHttpRequest",
-          "Accept": "application/json",
+          "Accept": "text/vnd.turbo-stream.html, application/json",
           "X-CSRF-Token": csrfToken
         }
       })
 
-      const data = await response.json()
-
-      if (response.ok) {
-        form.reset()
-        // Open payment modal via Stimulus
-        const modal = document.querySelector('[data-controller="payment-modal"]')
-        if (modal) {
-          const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
-          if (controller) {
-            controller.open()
+      const contentType = response.headers.get("content-type")
+      
+      if (contentType && contentType.includes("turbo-stream")) {
+        // Turbo Stream response - will be handled automatically
+        const text = await response.text()
+        if (response.ok) {
+          // Apply turbo stream updates
+          Turbo.renderStreamMessage(text)
+          form.reset()
+          // Open payment modal
+          const modal = document.querySelector('[data-controller="payment-modal"]')
+          if (modal) {
+            const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
+            if (controller) {
+              controller.open()
+            }
           }
+          // Пересортировать категории (сначала с участниками)
+          this.resortCategories()
+          
+          // Scroll to requests section
+          setTimeout(() => {
+            document.getElementById('requests')?.scrollIntoView({ behavior: 'smooth' })
+          }, 300)
         }
       } else {
-        this.showNotification(data.message, "error")
+        // JSON response (for errors)
+        const data = await response.json()
+        if (!response.ok) {
+          this.showNotification(data.message, "error")
+        }
       }
     } catch (error) {
+      console.error('Form submission error:', error)
       this.showNotification("Произошла ошибка при отправке", "error")
     }
   }
@@ -68,5 +86,42 @@ export default class extends Controller {
     setTimeout(() => {
       notification.remove()
     }, 3500)
+  }
+
+  resortCategories() {
+    // Небольшая задержка, чтобы Turbo Stream обновил DOM
+    setTimeout(() => {
+      const container = document.querySelector('#requests .max-w-7xl')
+      if (!container) return
+
+      // Получаем все блоки категорий (исключая empty-message)
+      const categoryBlocks = Array.from(container.children).filter(child => {
+        return child.classList.contains('w-full') && 
+               child.classList.contains('md:w-10/12') &&
+               child.id !== 'empty-requests-message'
+      })
+      
+      if (categoryBlocks.length === 0) return
+      
+      // Сортируем: сначала с участниками (по убыванию), затем пустые
+      categoryBlocks.sort((a, b) => {
+        const countA = parseInt(a.querySelector('[id$="-count"]')?.textContent?.trim() || '0')
+        const countB = parseInt(b.querySelector('[id$="-count"]')?.textContent?.trim() || '0')
+        return countB - countA
+      })
+      
+      // Удаляем все блоки категорий из контейнера
+      categoryBlocks.forEach(block => block.remove())
+      
+      // Добавляем их обратно в отсортированном порядке (в начало)
+      const emptyMessage = container.querySelector('#empty-requests-message')
+      categoryBlocks.forEach(block => {
+        if (emptyMessage) {
+          container.insertBefore(block, emptyMessage)
+        } else {
+          container.appendChild(block)
+        }
+      })
+    }, 100)
   }
 }

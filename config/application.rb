@@ -28,7 +28,7 @@ module Grizzledbar
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    config.time_zone = 'Asia/Yekaterinburg'
     # config.eager_load_paths << Rails.root.join("extras")
 
     # Set Russian as default locale
@@ -36,5 +36,8 @@ module Grizzledbar
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Use custom error pages
+    config.exceptions_app = self.routes
   end
 end

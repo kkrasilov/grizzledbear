@@ -2,12 +2,50 @@ import "./application.scss";
 import "preline";
 import "@hotwired/turbo-rails";
 import "./controllers";
+import toast from "../javascript/toast.js";
+
+// Export toast to global scope for Turbo Stream scripts
+window.toast = toast;
+
+// Watch for toast triggers added by Turbo Streams
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach((mutation) => {
+    mutation.addedNodes.forEach((node) => {
+      if (node.nodeType === 1 && node.hasAttribute && node.hasAttribute('data-toast-trigger')) {
+        const message = node.getAttribute('data-message');
+        if (message && window.toast) {
+          window.toast.success(message);
+          node.remove();
+        }
+      }
+    });
+  });
+});
+
+// Start observing the toast container
+document.addEventListener('DOMContentLoaded', () => {
+  const toastContainer = document.getElementById('toast-container');
+  if (toastContainer) {
+    observer.observe(toastContainer, { childList: true, subtree: true });
+  }
+});
+
+// Also start on turbo:load for SPA navigation
+document.addEventListener('turbo:load', () => {
+  const toastContainer = document.getElementById('toast-container');
+  if (toastContainer && !toastContainer.dataset.observing) {
+    observer.observe(toastContainer, { childList: true, subtree: true });
+    toastContainer.dataset.observing = 'true';
+  }
+});
 
 // Import images to make them available
-import "../images/preview.png";
-import "../images/preview.jpg";
-import "../images/preview_dh.png";
-import "../images/preview_dh.jpg";
+import.meta.glob("/images/previews/**/current.png", { eager: true });
+
+// Prevent frame missing errors
+document.addEventListener("turbo:frame-missing", (event) => {
+  event.preventDefault();
+});
 
 // Initialize Preline on Turbo navigation
 document.addEventListener("turbo:load", () => {
@@ -21,33 +59,5 @@ document.addEventListener("turbo:render", () => {
     window.HSStaticMethods.autoInit();
   }
 });
-
-// Countdown Timer
-function updateCountdown() {
-  const targetDate = new Date("2026-05-30T00:00:00");
-  const now = new Date();
-  const diff = targetDate - now;
-
-  if (diff > 0) {
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    const countdownElement = document.getElementById("countdown");
-    if (countdownElement) {
-      countdownElement.textContent = `${days}д ${hours}ч ${minutes}м ${seconds}с`;
-    }
-  } else {
-    const countdownElement = document.getElementById("countdown");
-    if (countdownElement) {
-      countdownElement.textContent = "Гонка началась!";
-    }
-  }
-}
-
-// Update countdown every second
-setInterval(updateCountdown, 1000);
-updateCountdown();
 
 console.log("Vite ⚡️ Rails");

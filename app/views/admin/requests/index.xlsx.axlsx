@@ -31,6 +31,7 @@ wb.styles do |style|
       'Email',
       'Телефон',
       'Город',
+      'Команда',
       'Дата рождения',
       'Пол',
       'Категория',
@@ -50,20 +51,21 @@ wb.styles do |style|
         request.email,
         request.phone,
         request.city.presence || '-',
+        request.team.presence || '-',
         request.birthday,
         request.gender == 'male' ? 'Мужской' : 'Женский',
-        localized_category(request.category_code),
+        request.category&.title || '-',
         request.event.title,
         request.event.date_start,
         request.accepted_rules ? 'Да' : 'Нет',
         request.paid ? 'Да' : 'Нет',
         request.created_at
       ], style: [cell_style, cell_style, cell_style, cell_style, cell_style, 
-                 cell_style, date_style, cell_style, cell_style, cell_style, 
-                 date_style, cell_style, cell_style, datetime_style]
+                 cell_style, cell_style, date_style, cell_style, cell_style, 
+                 cell_style, date_style, cell_style, cell_style, datetime_style]
     end
     
     # Автоматическая ширина колонок
-    sheet.column_widths 8, 15, 15, 25, 15, 20, 15, 12, 30, 25, 15, 20, 12, 20
+    sheet.column_widths 8, 15, 15, 25, 15, 20, 20, 15, 12, 30, 25, 15, 20, 12, 20
   end
 end

@@ -1,5 +1,6 @@
 class Event < ApplicationRecord
-  has_many :riders, dependent: :destroy
+  has_many :requests, dependent: :destroy
+  has_many :categories, dependent: :destroy
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)
@@ -7,6 +8,10 @@ class Event < ApplicationRecord
   end
 
   enum kind: {
-    pedal_storm: 'pedal_storm'
+    pedal_storm: 'pedal_storm',
+    malachite_kids: 'malachite_kids'
   }
+
+  scope :malachite_kids_current, -> { malachite_kids.last }
+  scope :pedal_storm_current, -> { pedal_storm.last }
 end

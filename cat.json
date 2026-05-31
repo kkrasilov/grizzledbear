@@ -1,0 +1,90 @@
+[
+  {
+    "event_id": 3,
+    "title": "Беговел 1",
+    "smile": "",
+    "lap": "1 круг",
+    "age": "2-3 года",
+    "color": "blue",
+    "kind": "runbike_1",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Беговел 2",
+    "smile": "",
+    "lap": "2 круга",
+    "age": "4-5 лет",
+    "color": "orange",
+    "kind": "runbike_2",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Велосипед 1",
+    "smile": "",
+    "lap": "2 круга",
+    "age": "4-5 лет",
+    "color": "pink",
+    "kind": "bicycle_1",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Велосипед 2",
+    "smile": "",
+    "lap": "2 круга",
+    "age": "6-7 лет",
+    "color": "red",
+    "kind": "bicycle_2",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Велосипед 3",
+    "smile": "",
+    "lap": "3 круга",
+    "age": "8-9 лет",
+    "color": "dark",
+    "kind": "bicycle_3",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Велосипед 4",
+    "smile": "",
+    "lap": "3 круга",
+    "age": "10-11 лет",
+    "color": "blue",
+    "kind": "bicycle_4",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Велосипед 5",
+    "smile": "",
+    "lap": "3 круга",
+    "age": "12-14 лет",
+    "color": "orange",
+    "kind": "bicycle_5",
+    "price": 500,
+    "price_max": 700
+  },
+  {
+    "event_id": 3,
+    "title": "Велосипед 6",
+    "smile": "",
+    "lap": "3 круга",
+    "age": "15-16 лет",
+    "color": "dark",
+    "kind": "bicycle_6",
+    "price": 500,
+    "price_max": 700
+  }
+]

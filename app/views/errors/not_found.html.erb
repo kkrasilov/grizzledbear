@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/paw-icon.svg" type="image/svg+xml">
+
+  <%= vite_client_tag %>
+  <%= vite_javascript_tag 'application' %>
+
+  <title>404 — Трасса не найдена</title>
+</head>
+
+<body class="overflow-hidden bg-black">
+
+<main class="relative h-screen w-full text-white px-4 sm:px-10 lg:px-20">
+
+  <!-- Background -->
+  <div
+    class="absolute inset-0 bg-cover bg-center"
+    style="background-image: url('<%= vite_asset_path('images/404.png') %>');"
+  ></div>
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/25"></div>
+
+  <!-- Gradient -->
+  <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/25 to-black/40"></div>
+
+  <!-- Noise / vignette -->
+  <div class="absolute inset-0 shadow-[inset_0_0_250px_rgba(0,0,0,0.9)]"></div>
+
+  <!-- Top line -->
+  <div class="absolute top-8 sm:top-8 left-4 sm:left-10 lg:left-20 right-4 sm:right-10 lg:right-20 flex items-center gap-3 sm:gap-6 z-20">
+    <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex overflow-hidden rounded-sm">
+
+      </div>
+
+      <%= vite_image_tag 'images/logo_mini.png', alt: 'UCI MTB Events', class: 'h-8 sm:h-12 lg:h-16 brightness-0 invert' %>
+      <span
+        class="text-lg xs:text-xl sm:text-2xl lg:text-4xl font-bold bg-gradient-to-r text-white bg-clip-text text-transparent transition-all font-russo whitespace-nowrap">
+                GRIZZLEDBEAR
+              </span>
+    </div>
+
+    <div class="h-px flex-1 bg-white/20"></div>
+
+    <div class="hidden sm:block font-race text-3xl sm:text-4xl lg:text-5xl italic text-white/70">
+      404
+    </div>
+  </div>
+
+  <!-- Content -->
+  <section class="relative z-10 flex h-full items-center px-4 sm:px-8 md:px-16">
+
+    <div class="max-w-3xl">
+
+      <div class="flex flex-col gap-2 sm:gap-3">
+        <div class="font-race text-[100px] sm:text-[180px] leading-[0.8] font-extrabold italic tracking-tight text-white
+                 md:text-[260px]">
+          404
+        </div>
+
+        <!-- Title -->
+        <h1 class="font-race text-xl sm:text-2xl font-bold uppercase italic leading-none tracking-tight
+                 md:text-5xl">
+          Трасса не найдена
+        </h1>
+
+        <!-- Description -->
+        <p class="mt-4 sm:mt-8 max-w-xl text-base sm:text-lg leading-relaxed text-white/80 md:text-xl font-inter">
+          ПОХОЖЕ, ВЫ СЪЕХАЛИ НЕ ТУДА
+        </p>
+      </div>
+
+
+      <!-- Actions -->
+      <div class="mt-6 sm:mt-10 flex flex-col gap-4 sm:flex-row">
+        <%= link_to root_path, class: "group inline-flex items-center justify-center gap-3 sm:gap-4
+                   bg-yellow-400 px-6 sm:px-8 py-3 sm:py-4
+                   font-race text-lg sm:text-2xl font-bold uppercase italic
+                   text-black transition hover:scale-[1.02] hover:bg-yellow-300" do %>
+          Вернуться назад
+
+          <span class="transition group-hover:translate-x-1">
+              →
+            </span>
+        <% end %>
+
+<!--        <a-->
+<!--          href="/events"-->
+<!--          class="inline-flex items-center justify-center-->
+<!--                   border border-white/30 bg-white/5 px-8 py-4-->
+<!--                   font-race text-2xl font-semibold uppercase italic-->
+<!--                   backdrop-blur-sm transition hover:bg-white/10"-->
+<!--        >-->
+<!--          Крути педали-->
+<!--        </a>-->
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Right side hints -->
+  <aside
+    class="absolute right-20 lg:right-36 top-1/2 hidden -translate-y-1/2 flex-col gap-8 lg:gap-12
+             xl:flex">
+
+    <div>
+      <div class="mb-2 lg:mb-3 h-1 w-16 lg:w-20 bg-red-500"></div>
+      <div class="font-race text-2xl lg:text-4xl font-bold uppercase italic">
+        неверный <br>адрес
+      </div>
+
+      <p class="mt-2 max-w-[160px] lg:max-w-[200px] text-xs lg:text-sm leading-relaxed text-white/60">
+        Попробуйте начать поиски с главной страницы
+      </p>
+    </div>
+
+    <div>
+      <div class="mb-2 lg:mb-3 h-1 w-16 lg:w-20 bg-sky-500"></div>
+      <div class="font-race text-2xl lg:text-4xl font-bold uppercase italic">
+        Нужна <br>помощь?
+      </div>
+
+      <p class="mt-2 max-w-[140px] lg:max-w-[180px] text-xs lg:text-sm leading-relaxed text-white/60">
+        Свяжитесь с нами
+      </p>
+    </div>
+
+    <div>
+      <div class="mb-2 lg:mb-3 h-1 w-16 lg:w-20 bg-green-500"></div>
+
+      <div class="font-race text-2xl lg:text-4xl font-bold uppercase italic">
+        Не сдавайтесь
+      </div>
+
+      <p class="mt-2 max-w-[140px] lg:max-w-[180px] text-xs lg:text-sm leading-relaxed text-white/60">
+        Каждая гонка - опыт
+      </p>
+    </div>
+
+  </aside>
+
+  <!-- Footer -->
+  <footer class="absolute bottom-4 sm:bottom-8 left-4 sm:left-10 lg:left-20 right-4 sm:right-10 lg:right-20 z-20">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0">
+      <p class="text-sm sm:text-base lg:text-lg text-white/50 font-exo">
+        Продолжай движение к новым вершинам
+      </p>
+      <div>
+        <%= link_to 'https://vk.com/grizzledbear',
+                    class: 'w-[30px] h-[30px] sm:w-[35px] sm:h-[35px] hover:opacity-50 cursor-pointer',
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    aria: { label: "VK profile" } do %>
+          <%= vite_image_tag 'images/icons/vk.svg' %>
+        <% end %>
+      </div>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
