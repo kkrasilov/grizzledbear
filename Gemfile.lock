@@ -256,6 +256,7 @@ GEM
     redis (4.8.1)
     reline (0.6.3)
       io-console (~> 0.5)
+    rtesseract (3.1.4)
     ruby-vips (2.3.0)
       ffi (~> 1.12)
       logger
@@ -333,6 +334,7 @@ DEPENDENCIES
   rails-i18n
   ransack
   redis (~> 4.0)
+  rtesseract
   sassc-rails
   sprockets-rails
   stimulus-rails

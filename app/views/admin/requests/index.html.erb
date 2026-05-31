@@ -8,6 +8,11 @@
           <p class="text-slate-600 font-exo">Управление зарегистрированными заявками</p>
         </div>
         <div class="flex items-center gap-4">
+          <%= link_to admin_bib_numbers_path,
+              class: "bg-gradient-to-r from-purple-500 to-pink-600 text-white font-bold px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] font-exo flex items-center gap-2" do %>
+            <i class="fas fa-bicycle"></i>
+            <span>Анализатор номеров</span>
+          <% end %>
           <%= link_to admin_requests_path(format: :xlsx, q: filter_params[:q]),
               class: "bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] font-exo flex items-center gap-2" do %>
             <i class="fas fa-file-excel"></i>

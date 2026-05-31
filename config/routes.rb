@@ -13,6 +13,12 @@ Rails.application.routes.draw do
         patch :approve
       end
     end
+    
+    resources :bib_numbers, only: [:index] do
+      collection do
+        post :analyze
+      end
+    end
   end
 
   # resources :marathon, controller: :marathon, only: :index

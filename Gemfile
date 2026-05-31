@@ -23,6 +23,7 @@ gem 'ransack'
 gem 'caxlsx'
 gem 'caxlsx_rails'
 gem 'kaminari'
+gem 'rtesseract'
 
 group :development, :test do
   gem 'letter_opener'
