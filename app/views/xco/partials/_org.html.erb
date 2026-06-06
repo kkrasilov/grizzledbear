@@ -1,0 +1,67 @@
+<div class="flex flex-wrap items-start justify-center px-10 sm:px-8 lg:px-20 gap-8 max-w-full">
+  <div class="w-full md:w-9/12 lg:flex-1 flex flex-col items-center max-w-full">
+    <div class="relative pb-4 w-full max-w-full">
+      <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">ОРГАНИЗАТОРЫ</h2>
+      <div class="absolute bottom-0 left-0 h-0.5 w-full bg-gray-900"></div>
+    </div>
+    <div class="flex flex-col gap-4 mt-5 font-exo w-full max-w-full">
+      <p class="flex items-start gap-2 text-teal-600 hover:text-teal-700">
+        <%= link_to 'https://vk.ru/grizzledbear',
+            target: "_blank",
+            rel: "noopener noreferrer" do %>
+          <i class="fas fa-paw mt-1 text-emerald-600"></i>
+          <span>«Grizzled Bear Team»</span>
+        <% end %>
+      </p>
+      <p class="flex items-start gap-2">
+        <i class="fas fa-landmark mt-1 text-emerald-600"></i>
+        <span>МБУ «Центр развития туризма г. Нижний Тагил»</span>
+      </p>
+      <div class="mt-5 pt-5 border-t border-slate-100">
+        <p class="text-sm font-medium text-slate-500 mb-2">Руководители:</p>
+        <p class="text-slate-700">Силин Данил, Рудаков Артем, Силина Александра</p>
+      </div>
+    </div>
+  </div>
+  <div class="w-full lg:flex-1 flex flex-col items-center md:w-9/12" id='track'>
+    <div class="relative pb-4 w-full">
+      <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">ТРАССА</h2>
+      <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
+    </div>
+    <div class="flex flex-col gap-4 mt-5 font-exo w-full">
+      <div class="flex gap-2">
+        <div>
+          <p class="text-slate-900 font-semibold mb-2">Беговельная трасса:</p>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 w-full sm:w-8/12 lg:w-full">
+          <p class="flex items-center gap-2 text-slate-800 text-sm sm:text-base">
+            <i class="fas fa-route text-emerald-600"></i>
+            <span><strong>Круг:</strong> 300 м</span>
+          </p>
+        </div>
+      </div>
+      <div>
+        <p class="text-slate-900 font-semibold mb-2">Велосипедная трасса:</p>
+        <p class="text-slate-700 text-sm leading-relaxed">
+          грунтовые дороги, поля, лес,гравий
+        </p>
+      </div>
+      <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 w-full sm:w-8/12 lg:w-full">
+        <p class="flex items-center gap-2 text-slate-800 text-sm sm:text-base">
+          <i class="fas fa-route text-emerald-600"></i>
+          <span><strong>Круг:</strong> 1 км, набор высоты 30 м </span>
+        </p>
+      </div>
+      <div class="mt-2 space-y-2">
+        <p class="flex items-start gap-2 text-sm font-semibold text-red-600">
+          <i class="fas fa-hard-hat mt-0.5"></i>
+          <span>Шлем обязателен!</span>
+        </p>
+        <p class="flex items-start gap-2 text-sm text-slate-600">
+          <i class="fas fa-ban mt-0.5 text-slate-500"></i>
+          <span>Наушники и средства связи запрещены</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
