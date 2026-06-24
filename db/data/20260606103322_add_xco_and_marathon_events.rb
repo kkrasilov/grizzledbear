@@ -121,7 +121,7 @@ class AddXcoAndMarathonEvents < ActiveRecord::Migration[7.0]
         kind: "junior_and_women",
         price: 2000,
         price_max: 2500
-      },
+      }
     ]
 
     event.categories.create(categories_marathon)
