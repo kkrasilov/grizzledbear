@@ -9,9 +9,15 @@ class Event < ApplicationRecord
 
   enum kind: {
     pedal_storm: 'pedal_storm',
-    malachite_kids: 'malachite_kids'
+    malachite_kids: 'malachite_kids',
+    xco: 'xco',
+    marathon: 'marathon',
+    prolog: 'prolog'
   }
 
   scope :malachite_kids_current, -> { malachite_kids.last }
   scope :pedal_storm_current, -> { pedal_storm.last }
+  scope :xco_current, -> { xco.last }
+  scope :prolog_current, -> { prolog.last }
+  scope :marathon_current, -> { marathon.last }
 end

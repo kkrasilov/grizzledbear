@@ -1,6 +1,7 @@
 class MarathonController < ApplicationController
-  layout false
-
   def index
+    @event = Event.marathon_current
+    @requests = @event.requests
+    @categories = @event.categories
   end
 end

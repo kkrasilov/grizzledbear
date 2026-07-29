@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "requests#index"
   resources :requests, only: :create
+  resources :prolog, controller: :prolog, only: :index
 
   namespace :malachite do
     resources :kids, only: :index
@@ -15,7 +16,7 @@ Rails.application.routes.draw do
     end
   end
 
-  # resources :marathon, controller: :marathon, only: :index
+  resources :marathon, controller: :marathon, only: :index
 
   # Error pages
   match "/404", to: "errors#not_found", via: :all
