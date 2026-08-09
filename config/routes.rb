@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   root "requests#index"
   resources :requests, only: :create
   resources :prolog, controller: :prolog, only: :index
+  resources :malachite, controller: :malachite, only: :index
 
   namespace :malachite do
     resources :kids, only: :index

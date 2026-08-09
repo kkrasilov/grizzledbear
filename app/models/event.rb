@@ -12,7 +12,8 @@ class Event < ApplicationRecord
     malachite_kids: 'malachite_kids',
     xco: 'xco',
     marathon: 'marathon',
-    prolog: 'prolog'
+    prolog: 'prolog',
+    malachite: 'malachite'
   }
 
   scope :malachite_kids_current, -> { malachite_kids.last }
@@ -20,4 +21,5 @@ class Event < ApplicationRecord
   scope :xco_current, -> { xco.last }
   scope :prolog_current, -> { prolog.last }
   scope :marathon_current, -> { marathon.last }
+  scope :malachite_current, -> { malachite.last }
 end
