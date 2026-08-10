@@ -48,6 +48,7 @@ task :deploy do
     invoke :'deploy:link_shared_paths'
     invoke :'bundle:install'
     invoke :'rails:db_migrate'
+    command %(bundle exec rails db:migrate RAILS_ENV=production)
 
     command %(
       yarn install --frozen-lockfile &&
