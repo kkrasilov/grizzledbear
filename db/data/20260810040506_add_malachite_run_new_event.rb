@@ -135,7 +135,7 @@ class AddMalachiteRunNewEvent < ActiveRecord::Migration[7.0]
       date_start: '06.09.2026 12:00',
       title: 'Мала-хит Трейл 2026',
       preview_title: 'МАЛА-ХИТ ТРЕЙЛ',
-      preview_description: 'Настоящее испытание',
+      preview_description: 'ТВОЙ МАРШРУТ, ТВОЯ ВЕРШИНА',
       )
 
     event.categories.create(categories)
