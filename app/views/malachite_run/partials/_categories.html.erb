@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-10 justify-start items-center px-6" id="categories">
+  <div class="relative pb-4">
+    <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">КАТЕГОРИИ</h2>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
+  </div>
+
+  <% [['km1_', '1 км'], ['km5_', '5 км'], ['km10_', '10 км']].each do |distance_key, distance_label| %>
+    <% distance_categories = Array.wrap(@categories).select { |c| c.kind.start_with?(distance_key) } %>
+    <% if distance_categories.any? %>
+      <div class="flex flex-col gap-6 w-full">
+        <div class="relative pb-2">
+          <h3 class="font-oswald text-lg sm:text-xl text-gray-800 text-center"><%= distance_label %></h3>
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-0.5 bg-gray-400"></div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <% distance_categories.each do |category| %>
+            <%= render 'malachite_run/partials/categories/card', category: category %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
