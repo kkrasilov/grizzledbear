@@ -10,7 +10,7 @@
       <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-0.5 bg-gray-400"></div>
     </div>
     <div class="flex flex-wrap justify-center gap-4">
-      <% @event.categories.select { _1.kind.match?(/kinds|runbike|bicycle/) }.each do |category| %>
+      <% @event.categories.sort(created_at: :desc).select { _1.kind.match?(/kinds|runbike|bicycle/) }.each do |category| %>
         <%= render 'requests/shared/categories/card', category: category %>
       <% end %>
     </div>
