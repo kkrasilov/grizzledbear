@@ -23,7 +23,7 @@
     </div>
     <div class="flex flex-wrap justify-center gap-4">
       <% @event.categories.select { !_1.kind.match?(/kinds|runbike|bicycle/) }.each do |category| %>
-        <%= render 'requests/shared/categories/card', category: category %>
+        <%= render 'malachite/partials/categories/card', category: category %>
       <% end %>
     </div>
   </div>
