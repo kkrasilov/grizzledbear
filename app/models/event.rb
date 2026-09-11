@@ -14,7 +14,8 @@ class Event < ApplicationRecord
     marathon: 'marathon',
     prolog: 'prolog',
     malachite: 'malachite',
-    malachite_run: 'malachite_run'
+    malachite_run: 'malachite_run',
+    downhill: 'downhill'
   }
 
   scope :malachite_kids_current, -> { malachite_kids.last }
@@ -24,4 +25,5 @@ class Event < ApplicationRecord
   scope :marathon_current, -> { marathon.last }
   scope :malachite_current, -> { malachite.last }
   scope :malachite_run_current, -> { malachite_run.last }
+  scope :downhill_current, -> { downhill.last }
 end

@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resources :prolog, controller: :prolog, only: :index
   resources :malachite, controller: :malachite, only: :index
   resources :malachite_run, controller: :malachite_run, only: :index
+  resources :downhill, controller: :downhill, only: :index
 
   namespace :malachite do
     resources :kids, only: :index
