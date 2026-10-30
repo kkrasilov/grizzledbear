@@ -48,7 +48,7 @@ task :deploy do
     command %(bundle exec rails db:migrate RAILS_ENV=production)
 
     command %(
-      yarn install --frozen-lockfile &&
+      yarn install --frozen-lockfile --ignore-engines &&
       RAILS_ENV=production bin/vite clobber &&
       RAILS_ENV=production bin/vite build
     )
