@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# The production server runs Ubuntu 18.04 (glibc 2.27) and cannot execute
+# Node.js 18+ (required by Vite / @hotwired/turbo). So we build the Vite
+# assets locally (with a modern Node version) and rsync them to the
+# server's shared/public/vite directory, where mina will symlink them
+# into each release. The remote `mina deploy` task does NOT run
+# `yarn install` / `vite build` anymore (see config/deploy.rb).
+
+source .env
+set +u
+SSH_PORT="${SSH_PORT:-2222}"
+SSH_USER="${SSH_USER:-deployer}"
+DEPLOY_TO="${DEPLOY_TO:-/home/deployer/apps/grizzledbear}"
+set -u
+
+echo "-----> Building Vite assets locally (node $(node -v 2>/dev/null || echo unknown), needs >= 18)"
+yarn install --frozen-lockfile --ignore-engines
+RAILS_ENV=production bin/vite clobber
+RAILS_ENV=production bin/vite build
+
+echo "-----> Uploading built assets to $SSH_USER@$DOMAIN:$DEPLOY_TO/shared/public/vite"
+ssh -p "$SSH_PORT" "$SSH_USER@$DOMAIN" "mkdir -p '$DEPLOY_TO/shared/public/vite'"
+rsync -az --delete -e "ssh -p $SSH_PORT" public/vite/ "$SSH_USER@$DOMAIN:$DEPLOY_TO/shared/public/vite/"
+
+echo "-----> Running mina deploy"
+bundle exec mina deploy "$@"

@@ -16,7 +16,8 @@ set :repository, ENV['REPOSITORY_URL']
 set :branch, 'new-event'
 
 set :shared_dirs, fetch(:shared_dirs, []).push(
-  'storage'
+  'storage',
+  'public/vite'
 )
 
 set :shared_files, fetch(:shared_files, []).push(
@@ -47,11 +48,9 @@ task :deploy do
     invoke :'rails:db_migrate'
     command %(bundle exec rails db:migrate RAILS_ENV=production)
 
-    command %(
-      yarn install --frozen-lockfile --ignore-engines &&
-      RAILS_ENV=production bin/vite clobber &&
-      RAILS_ENV=production bin/vite build
-    )
+    # Vite assets are built locally (server's old glibc can't run Node 18+,
+    # which Vite requires) and rsynced to shared/public/vite before deploy.
+    # Use `bin/deploy` instead of `mina deploy` directly.
 
     on :launch do
       in_path(fetch(:current_path)) do
