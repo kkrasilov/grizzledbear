@@ -9,10 +9,11 @@ Dotenv.load('.env')
 
 set :application_name, 'grizzledbear'
 set :domain, ENV['DOMAIN']
-set :user, 'deploy'
-set :deploy_to, '/var/www/grizzledbear'
+set :port, '2222'
+set :user, 'deployer'
+set :deploy_to, '/home/deployer/apps/grizzledbear'
 set :repository, ENV['REPOSITORY_URL']
-set :branch, fetch(:branch, 'master')
+set :branch, 'new-event'
 
 set :shared_dirs, fetch(:shared_dirs, []).push(
   'storage'
@@ -27,10 +28,6 @@ set :shared_files, fetch(:shared_files, []).push(
 
 task :remote_environment do
   invoke :'rvm:use', 'ruby-3.2.2@default'
-  command %(
-    source ~/.nvm/nvm.sh &&
-    nvm use 18
-  )
 end
 
 task :setup do
