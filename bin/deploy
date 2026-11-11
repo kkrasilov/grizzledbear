@@ -21,6 +21,11 @@ yarn install --frozen-lockfile --ignore-engines
 RAILS_ENV=production bin/vite clobber
 RAILS_ENV=production bin/vite build
 
+echo "-----> Linking manifest files into public/vite/.vite (vite_ruby 3.10.2 expects this path)"
+mkdir -p public/vite/.vite
+cp public/vite/manifest.json public/vite/.vite/manifest.json
+cp public/vite/manifest-assets.json public/vite/.vite/manifest-assets.json
+
 echo "-----> Uploading built assets to $SSH_USER@$DOMAIN:$DEPLOY_TO/shared/public/vite"
 ssh -p "$SSH_PORT" "$SSH_USER@$DOMAIN" "mkdir -p '$DEPLOY_TO/shared/public/vite'"
 rsync -az --delete -e "ssh -p $SSH_PORT" public/vite/ "$SSH_USER@$DOMAIN:$DEPLOY_TO/shared/public/vite/"

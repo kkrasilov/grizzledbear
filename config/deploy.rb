@@ -52,11 +52,13 @@ task :deploy do
     # which Vite requires) and rsynced to shared/public/vite before deploy.
     # Use `bin/deploy` instead of `mina deploy` directly.
 
+    # NOTE: `touch tmp/restart.txt` (Puma's `tmp_restart` plugin) only works
+    # for phased restarts, which are unavailable here because Puma runs with
+    # `preload_app!`/`config.eager_load = true` (see `systemctl status
+    # puma_grizzledbear` => "Restarts: (✔) hot (✖) phased"). So we do a full
+    # service restart instead to reliably pick up the new release.
     on :launch do
-      in_path(fetch(:current_path)) do
-        command %(mkdir -p tmp/)
-        command %(touch tmp/restart.txt)
-      end
+      command %(sudo systemctl restart puma_grizzledbear)
     end
   end
 end
