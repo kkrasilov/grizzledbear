@@ -1,0 +1,102 @@
+<div class="flex flex-wrap items-start justify-center px-10 sm:px-8 lg:px-20 gap-8 max-w-full">
+  <div class="w-full md:w-[calc(50%-1rem)] lg:flex-1 flex flex-col items-center max-w-full">
+    <div class="relative pb-4 w-full max-w-full">
+      <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">
+        ОРГАНИЗАТОРЫ <i class="fas fa-snowflake text-emerald-600 text-sm align-middle"></i>
+      </h2>
+      <div class="absolute bottom-0 left-0 h-0.5 w-full bg-gradient-to-r from-red-700 via-emerald-700 to-red-700"></div>
+    </div>
+    <div class="flex flex-col gap-4 mt-5 font-exo w-full max-w-full">
+      <p class="flex items-start gap-2 text-teal-600 hover:text-teal-700">
+        <%= link_to 'https://vk.ru/grizzledbear',
+                    target: "_blank",
+                    rel: "noopener noreferrer" do %>
+          <i class="fas fa-paw mt-1 text-emerald-600"></i>
+          <span>«Grizzled Bear Team»</span>
+        <% end %>
+      </p>
+      <p class="flex items-start gap-2">
+        <i class="fas fa-landmark mt-1 text-emerald-600"></i>
+        <span>МБУ «Центр развития туризма г. Нижний Тагил»</span>
+      </p>
+      <div class="border-t border-slate-100 mt-5 pt-5 text-sm font-medium text-slate-500 mb-2">
+        Руководитель: <span class="font-exo text-slate-800 text-md">Силин Данил</span>
+      </div>
+      <div class="text-sm font-medium text-slate-500 mb-2">
+        Технический директор: <span class="font-exo text-slate-800 text-md0">Силин Данил</span>
+      </div>
+      <div class="text-sm font-medium text-slate-500 mb-2">
+        Главный судья: <span class="font-exo text-slate-800 text-md">Рудаков Артем</span>
+      </div>
+      <div class="text-sm font-medium text-slate-500 mb-2">
+        Секретарь гонки: <span class="font-exo text-slate-800 text-md">Силина Александра</span>
+      </div>
+    </div>
+  </div>
+  <div class="w-full md:w-[calc(50%-1rem)] lg:flex-1 flex flex-col items-center max-w-full" id='time'>
+    <div class="relative pb-4 w-full max-w-full">
+      <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">
+        ТАЙМИНГ <i class="fas fa-snowflake text-emerald-600 text-sm align-middle"></i>
+      </h2>
+      <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-red-700 via-emerald-700 to-red-700"></div>
+    </div>
+    <div class="flex flex-col gap-3 mt-5 font-exo text-slate-800 w-full max-w-full">
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-emerald-600 w-20 sm:w-28 text-right text-sm sm:text-base">11:00–11:50</span>
+        <span class="text-slate-700 text-sm sm:text-base">Регистрация участников</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-emerald-600 w-20 sm:w-28 text-right text-sm sm:text-base">11:00–11:50</span>
+        <span class="text-slate-700 text-sm sm:text-base">Тренировочные заезды</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-emerald-600 w-20 sm:w-28 text-right text-sm sm:text-base">11:50</span>
+        <span class="text-slate-700 text-sm sm:text-base">Брифинг. Торжественное построение</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-red-600 w-20 sm:w-28 text-right text-base sm:text-lg">12:00</span>
+        <span class="text-slate-900 font-semibold text-base sm:text-lg">СТАРТ</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-emerald-600 w-20 sm:w-28 text-right text-sm sm:text-base">13:30</span>
+        <span class="text-slate-700 text-sm sm:text-base">Закрытие дистанции</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-emerald-600 w-20 sm:w-28 text-right text-sm sm:text-base">14:30</span>
+        <span class="text-slate-700 text-sm sm:text-base">Закрытие</span>
+      </div>
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <p class="flex items-start gap-2 text-sm text-amber-700">
+          <i class="fas fa-exclamation-triangle mt-0.5"></i>
+          <span>Тайминг может быть изменен организаторами</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="w-full lg:flex-1 flex flex-col items-center w-full" id='track'>
+    <div class="relative pb-4 w-full">
+      <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">
+        ТРАССА <i class="fas fa-snowflake text-emerald-600 text-sm align-middle"></i>
+      </h2>
+      <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-red-700 via-emerald-700 to-red-700"></div>
+    </div>
+    <div class="flex flex-col gap-4 mt-5 font-exo w-full">
+      <div>
+        <p class="text-slate-700 text-sm leading-relaxed">
+          Трасса гонки включает: грунтовые дороги (засыпанные снегом), проходит по полям (засыпанным снегом),
+          имеет участки с камнями и гравием (засыпанные снегом), а также незначительное количество подъемом и спусков.
+        </p>
+      </div>
+      <div class="mt-2 space-y-2">
+        <p class="flex items-start gap-2 text-sm font-semibold text-red-600">
+          <i class="fas fa-hard-hat mt-0.5"></i>
+          <span>Шлем обязателен!</span>
+        </p>
+        <p class="flex items-start gap-2 text-sm text-slate-600">
+          <i class="fas fa-ban mt-0.5 text-slate-500"></i>
+          <span>Наушники и средства связи запрещены</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

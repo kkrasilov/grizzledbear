@@ -15,7 +15,8 @@ class Event < ApplicationRecord
     prolog: 'prolog',
     malachite: 'malachite',
     malachite_run: 'malachite_run',
-    downhill: 'downhill'
+    downhill: 'downhill',
+    never_freeze: 'never_freeze'
   }
 
   scope :malachite_kids_current, -> { malachite_kids.last }
@@ -26,4 +27,5 @@ class Event < ApplicationRecord
   scope :malachite_current, -> { malachite.last }
   scope :malachite_run_current, -> { malachite_run.last }
   scope :downhill_current, -> { downhill.last }
+  scope :never_freeze_current, -> { never_freeze.last }
 end

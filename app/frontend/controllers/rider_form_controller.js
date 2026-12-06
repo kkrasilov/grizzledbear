@@ -27,13 +27,16 @@ export default class extends Controller {
           // Apply turbo stream updates
           Turbo.renderStreamMessage(text)
           form.reset()
-          // Open payment modal
+          // Open payment modal, если он есть на странице
           const modal = document.querySelector('[data-controller="payment-modal"]')
           if (modal) {
             const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
             if (controller) {
               controller.open()
             }
+          } else {
+            // Нет модалки оплаты — просто подтверждаем приём заявки
+            this.showNotification("Заявка успешно принята!", "success")
           }
           // Пересортировать категории (сначала с участниками)
           this.resortCategories()

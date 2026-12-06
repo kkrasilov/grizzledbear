@@ -1,0 +1,35 @@
+<div class="bg-cover bg-center lg:bg-left w-full h-[calc(100vh-220px)] min-h-[650px] relative"
+     style="background-image: url('<%= event_preview_path(@event.kind) %>')">
+  <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-transparent"></div>
+
+  <div class="snow-container">
+    <% 28.times do |i| %>
+      <% left = rand(100) %>
+      <% size = rand(10..26) %>
+      <% duration = rand(8..18) %>
+      <% delay = rand(0..12) %>
+      <i class="fas fa-snowflake snowflake" style="left: <%= left %>%; font-size: <%= size %>px; opacity: <%= rand(40..90) / 100.0 %>; animation-duration: <%= duration %>s; animation-delay: -<%= delay %>s;"></i>
+    <% end %>
+  </div>
+
+  <div class="first flex h-full relative z-10">
+    <div class="w-full lg:w-4/5 flex items-start justify-start text-white px-4 sm:px-8 lg:pl-20">
+      <div class="p-4 sm:p-8 lg:p-12 pt-8 sm:pt-12">
+        <div class="flex flex-col gap-1 text-left">
+          <div class="inline-flex self-start items-center gap-2 bg-red-700 text-white text-xs sm:text-sm font-russo px-3 py-1 mb-2 shadow">
+            <i class="fas fa-tree"></i>
+            <span>НОВОГОДНЯЯ ГОНКА</span>
+            <i class="fas fa-snowflake"></i>
+          </div>
+          <div class="text-5xl sm:text-4xl lg:text-5xl font-inter font-bold bg-white text-gray-800 break-words px-1 sm:py-1">
+            <%= @event.preview_title %>
+          </div>
+          <div class="font-inter text-lg sm:text-lg lg:text-xl text-gray-800">
+            <span class="bg-white px-1 py-[0.5px]"><%= @event.preview_description %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hidden lg:block lg:w-3/5"></div>
+  </div>
+</div>

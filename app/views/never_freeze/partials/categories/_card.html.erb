@@ -1,0 +1,25 @@
+<div class="relative flex flex-col rounded-lg h-[240px] bg-white w-full sm:w-[400px] border-2 shadow-md transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden" style="border-color: <%= category.color %>" id="category-<%= category.id %>" data-category="<%= category.id %>" data-action="click->category-selector#selectCategory" data-category-selector-kind-param="<%= category.id %>">
+  <!-- Праздничная полоса сверху -->
+  <div class="h-2 w-full" style="background: repeating-linear-gradient(135deg, #b91c1c 0 14px, #047857 14px 28px, #ffffff 28px 32px);"></div>
+
+  <!-- Новогодняя иконка справа -->
+  <i class="fas fa-tree absolute right-4 bottom-6 text-7xl opacity-15" style="color: <%= category.color %>"></i>
+
+  <div class="flex-1 flex flex-col justify-center pl-7 pr-16 gap-4">
+    <div class="flex flex-col gap-2">
+      <span class="font-oswald font-bold text-3xl text-gray-800"><%= category.title %></span>
+      <span class="font-exo text-xl" style="color: <%= category.color %>"><%= category.age %></span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center" style="border-color: <%= category.color %>">
+        <i class="fas fa-bicycle text-lg" style="color: <%= category.color %>"></i>
+      </div>
+      <div class="font-exo font-bold text-lg text-gray-800">
+        <%= category.lap %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Праздничная полоса снизу -->
+  <div class="h-2 w-full" style="background: repeating-linear-gradient(135deg, #047857 0 14px, #b91c1c 14px 28px, #ffffff 28px 32px);"></div>
+</div>

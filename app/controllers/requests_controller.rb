@@ -27,9 +27,11 @@ class RequestsController < ApplicationController
           requests_without_team = category_requests.where(team: [nil, ''])
           requests_with_team = category_requests.where.not(team: [nil, '']).group_by(&:team)
           
+          riders_list_partial = @request.event.never_freeze? ? "never_freeze/partials/requests/riders_list" : "requests/shared/requests/riders_list"
+
           streams = [
             turbo_stream.update("category-#{@request.category_id}-riders",
-              partial: "requests/shared/requests/riders_list",
+              partial: riders_list_partial,
               locals: { 
                 requests_without_team: requests_without_team,
                 requests_with_team: requests_with_team
