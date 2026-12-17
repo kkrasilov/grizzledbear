@@ -15,8 +15,17 @@ class RequestsController < ApplicationController
 
     @request = Request.new(request_params.except(:mtb))
 
+    begin
+      saved = @request.save
+    rescue ActiveRecord::RecordNotUnique
+      # Подстраховка от гонки запросов (например, двойной клик) —
+      # уникальный индекс в БД мог сработать раньше, чем валидация Rails.
+      @request.errors.add(:email, "уже зарегистрирован(а) на эту гонку")
+      saved = false
+    end
+
     respond_to do |format|
-      if @request.save
+      if saved
         format.turbo_stream do
           # Перезагружаем весь список категории, чтобы правильно отсортировать по командам
           category_requests = Request.where(category_id: @request.category_id).order(:created_at)

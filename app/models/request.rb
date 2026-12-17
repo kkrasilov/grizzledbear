@@ -3,6 +3,7 @@ class Request < ApplicationRecord
   belongs_to :category
   
   before_save :upcase_team
+  before_validation :downcase_email
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)
@@ -20,7 +21,8 @@ class Request < ApplicationRecord
 
   validates :name, presence: true
   validates :last_name, presence: true
-  validates :email, presence: true
+  validates :email, presence: true,
+                     uniqueness: { scope: :event_id, case_sensitive: true, message: "уже зарегистрирован(а) на эту гонку" }
   validates :phone, presence: true
   validates :birthday, presence: true
   validates :gender, presence: true
@@ -31,5 +33,9 @@ class Request < ApplicationRecord
   
   def upcase_team
     self.team = team.upcase if team.present?
+  end
+
+  def downcase_email
+    self.email = email.downcase if email.present?
   end
 end

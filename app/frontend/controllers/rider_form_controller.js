@@ -4,6 +4,19 @@ export default class extends Controller {
   async submit(event) {
     event.preventDefault()
     const form = event.target
+
+    // Защита от дублей: игнорируем повторный сабмит, пока первый ещё не завершился,
+    // и блокируем кнопку, чтобы двойной клик/тап не создавал две заявки.
+    if (this.submitting) return
+    this.submitting = true
+
+    const submitButton = form.querySelector('[type="submit"]')
+    const originalButtonHtml = submitButton?.innerHTML
+    if (submitButton) {
+      submitButton.disabled = true
+      submitButton.classList.add("opacity-60", "cursor-not-allowed")
+    }
+
     const formData = new FormData(form)
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
     
@@ -56,6 +69,12 @@ export default class extends Controller {
     } catch (error) {
       console.error('Form submission error:', error)
       this.showNotification("Произошла ошибка при отправке", "error")
+    } finally {
+      this.submitting = false
+      if (submitButton) {
+        submitButton.disabled = false
+        submitButton.classList.remove("opacity-60", "cursor-not-allowed")
+      }
     }
   }
 
