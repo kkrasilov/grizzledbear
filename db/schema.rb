@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_17_062952) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_23_073738) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -61,7 +61,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_17_062952) do
     t.string "city"
     t.bigint "category_id"
     t.index ["category_id"], name: "index_requests_on_category_id"
-    t.index ["event_id", "email"], name: "index_requests_on_event_id_and_email", unique: true
+    t.index ["event_id", "email"], name: "index_requests_on_event_id_and_email"
     t.index ["event_id"], name: "index_requests_on_event_id"
   end
 

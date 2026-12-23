@@ -15,14 +15,7 @@ class RequestsController < ApplicationController
 
     @request = Request.new(request_params.except(:mtb))
 
-    begin
-      saved = @request.save
-    rescue ActiveRecord::RecordNotUnique
-      # Подстраховка от гонки запросов (например, двойной клик) —
-      # уникальный индекс в БД мог сработать раньше, чем валидация Rails.
-      @request.errors.add(:email, "уже зарегистрирован(а) на эту гонку")
-      saved = false
-    end
+    saved = @request.save
 
     respond_to do |format|
       if saved
