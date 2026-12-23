@@ -15,8 +15,10 @@ class RequestsController < ApplicationController
 
     @request = Request.new(request_params.except(:mtb))
 
+    saved = @request.save
+
     respond_to do |format|
-      if @request.save
+      if saved
         format.turbo_stream do
           # Перезагружаем весь список категории, чтобы правильно отсортировать по командам
           category_requests = Request.where(category_id: @request.category_id).order(:created_at)
@@ -27,9 +29,11 @@ class RequestsController < ApplicationController
           requests_without_team = category_requests.where(team: [nil, ''])
           requests_with_team = category_requests.where.not(team: [nil, '']).group_by(&:team)
           
+          riders_list_partial = @request.event.never_freeze? ? "never_freeze/partials/requests/riders_list" : "requests/shared/requests/riders_list"
+
           streams = [
             turbo_stream.update("category-#{@request.category_id}-riders",
-              partial: "requests/shared/requests/riders_list",
+              partial: riders_list_partial,
               locals: { 
                 requests_without_team: requests_without_team,
                 requests_with_team: requests_with_team

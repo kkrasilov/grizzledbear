@@ -1,0 +1,14 @@
+<div class="flex flex-col gap-10 justify-start items-center px-6" id="categories">
+  <div class="relative pb-4">
+    <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">
+      КАТЕГОРИИ <i class="fas fa-snowflake text-emerald-600 text-sm align-middle"></i>
+    </h2>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-red-700 via-emerald-700 to-red-700"></div>
+  </div>
+
+  <div class="flex flex-wrap justify-center gap-4">
+    <% Array.wrap(@categories).each do |category| %>
+      <%= render 'never_freeze/partials/categories/card', category: category %>
+    <% end %>
+  </div>
+</div>

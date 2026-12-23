@@ -30,6 +30,33 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Новогодний снегопад (используется на странице Never Freeze) */
+.snow-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(1100%) translateX(30px) rotate(360deg);
+  }
+}
+
 /* Custom font classes */
 .font-race {
   font-family: 'Barlow Condensed', sans-serif;

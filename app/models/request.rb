@@ -3,6 +3,7 @@ class Request < ApplicationRecord
   belongs_to :category
   
   before_save :upcase_team
+  before_validation :downcase_email
 
   # Ransack configuration
   def self.ransackable_attributes(auth_object = nil)
@@ -31,5 +32,9 @@ class Request < ApplicationRecord
   
   def upcase_team
     self.team = team.upcase if team.present?
+  end
+
+  def downcase_email
+    self.email = email.downcase if email.present?
   end
 end

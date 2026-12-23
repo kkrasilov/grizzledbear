@@ -1,0 +1,30 @@
+<div class="flex flex-col gap-10 justify-start items-center px-6" id="categories">
+  <div class="relative pb-4">
+    <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">КАТЕГОРИИ</h2>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
+  </div>
+
+  <div class="flex flex-col gap-6 w-full">
+    <div class="relative pb-2">
+      <h3 class="font-oswald text-lg sm:text-xl text-gray-800 text-center">Дети</h3>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-0.5 bg-gray-400"></div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4">
+      <% @event.categories.order(created_at: :asc).select { _1.kind.match?(/kinds|runbike|bicycle/) }.each do |category| %>
+        <%= render 'requests/shared/categories/card', category: category %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 w-full">
+    <div class="relative pb-2">
+      <h3 class="font-oswald text-lg sm:text-xl text-gray-800 text-center"></h3>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-0.5 bg-gray-400"></div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4">
+      <% @event.categories.select { !_1.kind.match?(/kinds|runbike|bicycle/) }.each do |category| %>
+        <%= render 'malachite/partials/categories/card', category: category %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -9,13 +9,15 @@ Dotenv.load('.env')
 
 set :application_name, 'grizzledbear'
 set :domain, ENV['DOMAIN']
-set :user, 'deploy'
-set :deploy_to, '/var/www/grizzledbear'
+set :port, '2222'
+set :user, 'deployer'
+set :deploy_to, '/home/deployer/apps/grizzledbear'
 set :repository, ENV['REPOSITORY_URL']
-set :branch, fetch(:branch, 'master')
+set :branch, 'new-event'
 
 set :shared_dirs, fetch(:shared_dirs, []).push(
-  'storage'
+  'storage',
+  'public/vite'
 )
 
 set :shared_files, fetch(:shared_files, []).push(
@@ -27,10 +29,6 @@ set :shared_files, fetch(:shared_files, []).push(
 
 task :remote_environment do
   invoke :'rvm:use', 'ruby-3.2.2@default'
-  command %(
-    source ~/.nvm/nvm.sh &&
-    nvm use 18
-  )
 end
 
 task :setup do
@@ -48,18 +46,19 @@ task :deploy do
     invoke :'deploy:link_shared_paths'
     invoke :'bundle:install'
     invoke :'rails:db_migrate'
+    command %(bundle exec rails db:migrate RAILS_ENV=production)
 
-    command %(
-      yarn install --frozen-lockfile &&
-      RAILS_ENV=production bin/vite clobber &&
-      RAILS_ENV=production bin/vite build
-    )
+    # Vite assets are built locally (server's old glibc can't run Node 18+,
+    # which Vite requires) and rsynced to shared/public/vite before deploy.
+    # Use `bin/deploy` instead of `mina deploy` directly.
 
+    # NOTE: `touch tmp/restart.txt` (Puma's `tmp_restart` plugin) only works
+    # for phased restarts, which are unavailable here because Puma runs with
+    # `preload_app!`/`config.eager_load = true` (see `systemctl status
+    # puma_grizzledbear` => "Restarts: (✔) hot (✖) phased"). So we do a full
+    # service restart instead to reliably pick up the new release.
     on :launch do
-      in_path(fetch(:current_path)) do
-        command %(mkdir -p tmp/)
-        command %(touch tmp/restart.txt)
-      end
+      command %(sudo systemctl restart puma_grizzledbear)
     end
   end
 end

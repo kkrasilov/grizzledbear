@@ -4,6 +4,19 @@ export default class extends Controller {
   async submit(event) {
     event.preventDefault()
     const form = event.target
+
+    // Защита от дублей: игнорируем повторный сабмит, пока первый ещё не завершился,
+    // и блокируем кнопку, чтобы двойной клик/тап не создавал две заявки.
+    if (this.submitting) return
+    this.submitting = true
+
+    const submitButton = form.querySelector('[type="submit"]')
+    const originalButtonHtml = submitButton?.innerHTML
+    if (submitButton) {
+      submitButton.disabled = true
+      submitButton.classList.add("opacity-60", "cursor-not-allowed")
+    }
+
     const formData = new FormData(form)
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
     
@@ -27,13 +40,16 @@ export default class extends Controller {
           // Apply turbo stream updates
           Turbo.renderStreamMessage(text)
           form.reset()
-          // Open payment modal
+          // Open payment modal, если он есть на странице
           const modal = document.querySelector('[data-controller="payment-modal"]')
           if (modal) {
             const controller = this.application.getControllerForElementAndIdentifier(modal, 'payment-modal')
             if (controller) {
               controller.open()
             }
+          } else {
+            // Нет модалки оплаты — просто подтверждаем приём заявки
+            this.showNotification("Заявка успешно принята!", "success")
           }
           // Пересортировать категории (сначала с участниками)
           this.resortCategories()
@@ -53,6 +69,12 @@ export default class extends Controller {
     } catch (error) {
       console.error('Form submission error:', error)
       this.showNotification("Произошла ошибка при отправке", "error")
+    } finally {
+      this.submitting = false
+      if (submitButton) {
+        submitButton.disabled = false
+        submitButton.classList.remove("opacity-60", "cursor-not-allowed")
+      }
     }
   }
 
