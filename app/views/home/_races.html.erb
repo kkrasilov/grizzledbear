@@ -1,0 +1,19 @@
+<div class="px-4 sm:px-8 lg:px-20" id="races">
+  <div class="relative pb-4 max-w-fit mx-auto sm:mx-0">
+    <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">СПИСОК ГОНОК</h2>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
+  </div>
+
+  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @races.each do |race| %>
+      <%= link_to public_send(race[:path]), class: "group relative flex flex-col h-64 rounded-lg overflow-hidden border border-gray-200 hover:shadow-lg transition-all" do %>
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
+             style="background-image: url('<%= event_preview_path(race[:kind]) %>')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="relative z-10 mt-auto p-5 flex flex-col gap-2 text-white">
+          <div class="font-russo text-xl"><%= race[:title] %></div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

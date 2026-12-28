@@ -1,9 +1,11 @@
 <!-- Countdown Banner -->
-<div class="w-full min-h-[40px] bg-gray-200/55 flex items-center justify-center px-3 py-2" data-controller="countdown" data-countdown-date-value="<%= @event&.date_start&.iso8601 %>">
-  <p class="text-gray font-exo text-xs sm:text-sm uppercase tracking-wide text-center leading-tight">
-    До гонки осталось всего <span data-countdown-target="display" class="font-bold text-red-500 mx-2"></span>
-  </p>
-</div>
+<% if @event && !@home %>
+  <div class="w-full min-h-[40px] bg-gray-200/55 flex items-center justify-center px-3 py-2" data-controller="countdown" data-countdown-date-value="<%= @event.date_start.iso8601 %>">
+    <p class="text-gray font-exo text-xs sm:text-sm uppercase tracking-wide text-center leading-tight">
+      До гонки осталось всего <span data-countdown-target="display" class="font-bold text-red-500 mx-2"></span>
+    </p>
+  </div>
+<% end %>
 
 <header class="w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm" data-controller="mobile-menu">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -43,30 +45,53 @@
 
       <!-- Navigation (Desktop & Tablet) -->
       <nav class="hidden md:flex items-center gap-4 lg:gap-8 font-system text-sm lg:text-base w-full lg:w-auto justify-center lg:justify-end">
-        <%= link_to '#registration', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
-          Регистрация
-          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        <% end %>
-        <%= link_to '#time', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
-          Тайминг
-          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        <% end %>
-        <%= link_to '#track', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
-          Трасса
-          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        <% end %>
-        <%= link_to '#categories', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
-          Категории
-          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        <% end %>
-        <%= link_to '#requests', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
-          Участники
-          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
-        <% end %>
-        <% if @event.protocol_title.present? %>
-          <%= link_to "/#{@event.protocol_title}", class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", download: @event.protocol_title do %>
-            Протокол
+        <% if @home %>
+          <%= link_to '#next-race', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Ближайшая гонка
             <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#live', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Трансляция
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#races', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Гонки
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#calendar', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Календарь
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#team', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Команда
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+        <% else %>
+          <%= link_to '#registration', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Регистрация
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#time', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Тайминг
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#track', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Трасса
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#categories', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Категории
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <%= link_to '#requests', class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", data: { turbo: false } do %>
+            Участники
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+          <% end %>
+          <% if @event&.protocol_title.present? %>
+            <%= link_to "/#{@event.protocol_title}", class: "font-medium text-gray-700 hover:text-gray-900 transition-colors relative group whitespace-nowrap", download: @event.protocol_title do %>
+              Протокол
+              <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+            <% end %>
           <% end %>
         <% end %>
       </nav>
@@ -75,25 +100,43 @@
     <!-- Mobile Navigation Menu -->
     <nav data-mobile-menu-target="menu" class="md:hidden hidden w-full border-t border-gray-100 py-4">
       <div class="flex flex-col gap-3">
-        <%= link_to '#registration', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
-          Регистрация
-        <% end %>
-        <%= link_to '#time', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
-          Тайминг
-        <% end %>
-        <%= link_to '#track', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
-          Трасса
-        <% end %>
-        <%= link_to '#categories', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
-          Категории
-        <% end %>
-        <%= link_to '#requests', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
-          Участники
-        <% end %>
-        <% if @event.protocol_title.present? %>
-          <%= link_to "/#{@event.protocol_title}", class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", download: @event.protocol_title do %>
-            Протокол
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+        <% if @home %>
+          <%= link_to '#next-race', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Ближайшая гонка
+          <% end %>
+          <%= link_to '#live', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Трансляция
+          <% end %>
+          <%= link_to '#races', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Гонки
+          <% end %>
+          <%= link_to '#calendar', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Календарь
+          <% end %>
+          <%= link_to '#team', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Команда
+          <% end %>
+        <% else %>
+          <%= link_to '#registration', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Регистрация
+          <% end %>
+          <%= link_to '#time', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Тайминг
+          <% end %>
+          <%= link_to '#track', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Трасса
+          <% end %>
+          <%= link_to '#categories', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Категории
+          <% end %>
+          <%= link_to '#requests', class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", data: { turbo: false, action: "click->mobile-menu#close" } do %>
+            Участники
+          <% end %>
+          <% if @event&.protocol_title.present? %>
+            <%= link_to "/#{@event.protocol_title}", class: "font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors px-4 py-2 rounded", download: @event.protocol_title do %>
+              Протокол
+              <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all group-hover:w-full"></span>
+            <% end %>
           <% end %>
         <% end %>
       </div>

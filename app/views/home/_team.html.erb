@@ -1,0 +1,45 @@
+<div class="px-4 sm:px-8 lg:px-20" id="team">
+  <div class="relative pb-4 max-w-fit mx-auto sm:mx-0">
+    <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">О КОМАНДЕ</h2>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
+  </div>
+
+  <div class="mt-8 flex flex-col lg:flex-row items-center gap-10 max-w-5xl">
+    <div class="flex-shrink-0">
+      <%= vite_image_tag "images/logo_mini.png", class: "w-40 h-24 sm:w-56 sm:h-36 object-contain", alt: "GRIZZLEDBEAR logo" %>
+    </div>
+    <div class="flex flex-col gap-4 font-exo text-gray-700 leading-relaxed">
+      <p>
+        <span class="font-russo text-gray-900">GRIZZLEDBEAR</span> — команда организаторов и любителей горного велосипеда
+        из Нижнего Тагила. Мы проводим гонки для райдеров любого уровня: от первых детских стартов
+        до взрослого марафона «Седой медведь» и даунхилла на горе Голый Камень.
+      </p>
+      <p>
+        Наша цель — развивать велоспорт в регионе, делать трассы интереснее и безопаснее, а старты —
+        честными и атмосферными. За каждой гонкой стоит команда судей, волонтёров и технических
+        специалистов, которые горят велоспортом так же, как и вы.
+      </p>
+      <div class="flex flex-wrap gap-8 mt-2">
+        <div class="flex flex-col">
+          <span class="font-russo text-2xl sm:text-3xl text-gray-900"><%= @races.size %></span>
+          <span class="text-xs uppercase tracking-widest text-gray-500">гонок в сезоне</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-russo text-2xl sm:text-3xl text-gray-900">Н. Тагил</span>
+          <span class="text-xs uppercase tracking-widest text-gray-500">база команды</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-russo text-2xl sm:text-3xl text-gray-900">MTB</span>
+          <span class="text-xs uppercase tracking-widest text-gray-500">наша страсть</span>
+        </div>
+      </div>
+      <div class="mt-4">
+        <%= link_to "https://vk.ru/grizzledbear", target: "_blank", rel: "noopener noreferrer",
+              class: "inline-flex items-center gap-2 text-teal-600 hover:text-teal-700 font-system" do %>
+          <i class="fas fa-paw"></i>
+          <span>«Grizzled Bear Team» ВКонтакте</span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
