@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  root "requests#index"
+  root "home#index"
+
+  get "pedal-storm", to: "requests#index", as: :pedal_storm
 
   resources :requests, only: :create
   resources :prolog, controller: :prolog, only: :index

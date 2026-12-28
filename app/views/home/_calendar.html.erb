@@ -1,0 +1,26 @@
+<div class="px-4 sm:px-8 lg:px-20" id="calendar">
+  <div class="relative pb-4 max-w-fit mx-auto sm:mx-0">
+    <h2 class="font-russo text-xl sm:text-2xl text-gray-900 mb-4">КАЛЕНДАРЬ ГОНОК НА СЕЗОН 2027</h2>
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gray-600"></div>
+  </div>
+  <p class="mt-4 font-exo text-sm text-amber-700 flex items-start gap-2 max-w-2xl">
+    <i class="fas fa-exclamation-triangle mt-0.5"></i>
+    <span>Даты календаря предварительные и будут уточняться ближе к сезону.</span>
+  </p>
+
+  <div class="mt-8 flex flex-col divide-y divide-gray-200 border-t border-b border-gray-200 max-w-4xl mx-auto">
+    <% @next_season_calendar.each do |race| %>
+      <div class="flex items-center gap-4 sm:gap-8 py-4 px-2 sm:px-4 hover:bg-gray-50 transition-colors">
+        <div class="flex flex-col items-center justify-center font-russo text-gray-900 w-16 sm:w-20 flex-shrink-0">
+          <span class="text-xl sm:text-2xl"><%= race[:date].day %></span>
+          <span class="text-[10px] sm:text-xs uppercase text-gray-500"><%= ApplicationHelper::RU_MONTHS[race[:date].month - 1] %></span>
+        </div>
+        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 flex-shrink-0">
+          <i class="fas <%= HomeController::RACES.find { |r| r[:kind] == race[:kind] }&.dig(:icon) || 'fa-flag-checkered' %> text-gray-700"></i>
+        </div>
+        <div class="font-exo text-gray-800 flex-1 min-w-0 truncate"><%= race[:title] %></div>
+        <div class="font-exo text-xs sm:text-sm text-gray-400 whitespace-nowrap"><%= race[:date].strftime("%d.%m.%Y") %></div>
+      </div>
+    <% end %>
+  </div>
+</div>
